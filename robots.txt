@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bumsha1234-beep.github.io/sitemap.xml
