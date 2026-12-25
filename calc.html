@@ -1485,7 +1485,7 @@
       if (lv.capped) notes.push('입력하신 평균임금이 2026년 최고보상기준(1일 ' + fmt(MAX_WAGE) + '원)을 초과해 최고보상기준으로 계산했습니다.');
       notes.push('휴업급여 = 1일 평균임금 × 70% (산재보험법 제52조). 평균임금이 최고보상기준(1일 ' + fmt(MAX_WAGE) + '원)을 넘으면 최고보상기준을 적용합니다.');
       if (lv.rule === 'low90') notes.push('1일 휴업급여(70%)가 최저보상기준의 80%(' + fmt(LOW_INCOME_LINE) + '원) 이하라 저소득 근로자 특례를 적용했습니다: 평균임금의 90%, 최대 ' + fmt(LOW_INCOME_LINE) + '원 (제54조제1항).');
-      if (lv.rule === 'minwage') notes.push('저소득 특례로 산정한 금액이 최저임금액(1일 ' + fmt(MIN_STANDARD) + '원)보다 적어 최저임금액을 적용했습니다 (제54조제2항).');
+      if (lv.rule === 'minwage') notes.push('1일 휴업급여(70%)가 최저보상기준의 80%(' + fmt(LOW_INCOME_LINE) + '원) 이하라 저소득 근로자 특례(평균임금의 90%, 최대 ' + fmt(LOW_INCOME_LINE) + '원)를 적용했고, 그 금액이 최저임금액(1일 ' + fmt(MIN_STANDARD) + '원)보다 적어 최저임금액을 적용했습니다(제54조제1항·제2항).');
       notes.push('휴업급여는 요양으로 취업하지 못한 기간에 지급되며, 그 기간이 3일 이내이면 지급되지 않습니다(제52조 단서). 실제 지급액은 근로복지공단 결정에 따릅니다.');
 
       box.innerHTML =
@@ -1536,9 +1536,9 @@
         var lump = wageForDis * g.lump;
         items.push(
           '<div class="res-item' + (g.mode === 'lump' ? ' highlight' : '') + '">' +
-            '<span class="lbl">장해보상일시금 (' + g.lump + '일분)</span>' +
+            '<span class="lbl">장해보상일시금 (' + fmt(g.lump) + '일분)</span>' +
             '<strong class="val">' + krw(lump) + '</strong>' +
-            '<span class="sub">1일 평균임금 × ' + g.lump + '일</span>' +
+            '<span class="sub">1일 평균임금 × ' + fmt(g.lump) + '일</span>' +
           '</div>'
         );
       }
