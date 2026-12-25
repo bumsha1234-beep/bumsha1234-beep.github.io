@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>이성흠노무컨설팅 | 산재보상팀</title>
+  <style>
+    /*
+      Visual concept (own-look.md):
+      Three possibilities:
+      1. Legal consultation desk with deep navy linen & steel nameplate.
+      2. Business card brought to life — crisp cool-white card stock with the exact
+         navy & geometric blue cube mark from 이성흠노무컨설팅.
+      3. Construction site incident dossier with bold numbered tabs.
+
+      Chosen: #2 + #1 — Deep Navy (#13263d) header/hero inspired by the business card's
+      "이성흠노무컨설팅" mark, paired with clean Cool Paper (#f4f7fb) body and Steel Blue
+      (#2169ad / #3d92dc) accents. Trustworthy, authoritative, tailored to their card.
+    */
+
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #e9eff6;
+      --ink: #132235;
+      --ink-muted: #46576c;
+      --ink-subtle: #64758a;
+      --navy: #12263f;
+      --navy-2: #1c385a;
+      --navy-ink: #f5f8fc;
+      --navy-muted: #c2d1e3;
+      --accent: #1f6bb3;
+      --accent-hover: #17548f;
+      --accent-bright: #4da3ee;
+      --accent-soft: #e6f1fb;
+      --border: #d2dce8;
+      --border-dark: rgba(255, 255, 255, 0.14);
+      --ok: #17664c;
+      --ok-soft: #e4f4ee;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(18, 38, 63, 0.06);
+      --font-display: 'Hahmlet', serif;
+      --font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1520;
+        --surface: #142030;
+        --surface-soft: #1b2b40;
+        --ink: #eff4fa;
+        --ink-muted: #c0cede;
+        --ink-subtle: #95a9bf;
+        --navy: #09111b;
+        --navy-2: #122236;
+        --navy-ink: #f4f8fc;
+        --navy-muted: #b5c7dc;
+        --accent: #4da3ee;
+        --accent-hover: #6cb4f2;
+        --accent-bright: #6cb4f2;
+        --accent-soft: rgba(77, 163, 238, 0.16);
+        --border: #26384e;
+        --border-dark: rgba(255, 255, 255, 0.12);
+        --ok: #5bc7a0;
+        --ok-soft: rgba(91, 199, 160, 0.14);
+        --shadow: none;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--navy);
+      color: var(--navy-ink);
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--navy-ink);
+      min-width: 0;
+    }
+    .brand svg { width: 28px; height: 28px; flex: 0 0 auto; }
+    .brand-text { min-width: 0; line-height: 1.15; }
+    .brand-name {
+      display: block;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--navy-muted);
+      letter-spacing: 0.04em;
+    }
+    nav.desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 20px;
+    }
+    nav.desktop-nav a {
+      color: var(--navy-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 4px;
+    }
+    nav.desktop-nav a:hover { color: #ffffff; }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 8px;
+      background: #216bb3;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-cta:active { transform: scale(0.98); }
+
+    @media (min-width: 820px) {
+      nav.desktop-nav { display: flex; }
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(155deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: var(--navy-ink);
+      padding: 44px 0 48px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+    @media (min-width: 820px) {
+      .hero { padding: 66px 0 70px; }
+      .hero-grid { grid-template-columns: 1.32fr 0.92fr; gap: 40px; }
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(27px, 4.9vw, 41px);
+      line-height: 1.28;
+      margin: 0 0 16px;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+    .hero h1 .hl { color: #71b8f5; }
+    .hero p.lead {
+      margin: 0 0 26px;
+      color: var(--navy-muted);
+      font-size: 15.5px;
+      max-width: 560px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: #216bb3;
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #195693; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--navy-ink);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+
+    /* Specialist Card in Hero */
+    .namecard {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .nc-role {
+      font-size: 13px;
+      color: #71b8f5;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+    .nc-name {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 2px;
+      letter-spacing: 0.06em;
+    }
+    .nc-phone {
+      display: inline-block;
+      font-size: 21px;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      margin: 4px 0 14px;
+    }
+    .nc-lines {
+      border-top: 1px solid var(--border-dark);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--navy-muted);
+    }
+    .nc-lines a { color: #d9e8f8; text-decoration: none; }
+    .nc-lines strong { color: #71b8f5; display: inline-block; width: 18px; }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    section.alt {
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-head { margin-bottom: 24px; }
+    .sec-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3.6vw, 28px);
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+    .sec-head p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 14.5px;
+    }
+
+    /* Specialty Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    }
+    @media (min-width: 920px) {
+      .cards-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .spec-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: left;
+      width: 100%;
+      font-family: var(--font-body);
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+    .spec-card:hover { border-color: var(--accent); }
+    .spec-card:active { transform: scale(0.99); }
+    .spec-card[aria-expanded="true"] { border-color: var(--accent); }
+    .spec-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .spec-icon { width: 22px; height: 22px; color: var(--accent); flex: 0 0 auto; }
+    .spec-title { font-size: 16px; font-weight: 700; margin: 0; flex: 1; }
+    .spec-desc { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
+    .spec-detail {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .spec-card[aria-expanded="true"] .spec-detail { display: block; }
+    .spec-detail ul { margin: 0; padding-left: 18px; }
+    .spec-detail li { margin-bottom: 4px; }
+
+    /* Self-Check Widget */
+    .checker {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .q-block { margin-bottom: 18px; }
+    .q-label {
+      display: block;
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-bottom: 8px;
+    }
+    .opt-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .opt-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .opt-btn.selected {
+      background: var(--navy);
+      color: var(--navy-ink);
+      border-color: var(--navy);
+      font-weight: 700;
+    }
+    .check-result {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(31, 107, 179, 0.28);
+      color: var(--ink);
+    }
+    .check-result h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      color: var(--accent);
+    }
+    .check-result p { margin: 0 0 8px; font-size: 14px; }
+    .check-result ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+
+    /* Process Timeline */
+    .steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 760px) {
+      .steps { grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    }
+    .step-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .step-box h3 { margin: 0 0 4px; font-size: 15px; }
+    .step-box p { margin: 0; font-size: 13px; color: var(--ink-muted); }
+
+    /* Cases */
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 760px) {
+      .case-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    }
+    .case-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .case-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .case-card h3 { margin: 0; font-size: 16px; line-height: 1.4; }
+    .case-card p { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
+    .case-result {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ok);
+    }
+
+    /* Consult Form */
+    .consult-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 820px) {
+      .consult-grid { grid-template-columns: 1.15fr 0.85fr; gap: 28px; }
+    }
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+    }
+    .field textarea { min-height: 104px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .submit-msg {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      background: var(--ok-soft);
+      color: var(--ink);
+      display: none;
+    }
+    .submit-msg.show { display: block; }
+    .saved-list {
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+    .saved-item {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .saved-item .meta { color: var(--ink-subtle); font-size: 12px; margin-top: 2px; }
+
+    .info-card {
+      background: var(--navy);
+      color: var(--navy-ink);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .info-card h3 {
+      font-family: var(--font-display);
+      margin: 0;
+      font-size: 19px;
+    }
+    .info-row {
+      border-top: 1px solid var(--border-dark);
+      padding-top: 12px;
+      font-size: 14px;
+    }
+    .info-row span {
+      display: block;
+      font-size: 12px;
+      color: var(--navy-muted);
+      margin-bottom: 2px;
+    }
+    .info-row a { color: #71b8f5; text-decoration: none; font-weight: 700; }
+
+    /* FAQ */
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: transparent;
+      border: 0;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+    .faq-a {
+      display: none;
+      padding: 12px 18px 16px;
+      font-size: 14px;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: var(--navy-muted);
+      padding: 28px 0 calc(28px + env(safe-area-inset-bottom));
+      font-size: 13px;
+    }
+    .footer-inner { display: flex; flex-direction: column; gap: 8px; }
+    .footer-inner a { color: #71b8f5; text-decoration: none; font-weight: 700; }
+
+    /* Mobile Fixed Action Bar */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      display: flex;
+      gap: 8px;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: var(--navy);
+      border-top: 1px solid var(--border-dark);
+    }
+    .mobile-bar a {
+      flex: 1;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+    .mb-call { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+    .mb-ask { background: #216bb3; color: #ffffff; }
+    @media (min-width: 820px) {
+      .mobile-bar { display: none; }
+      body { padding-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-row">
+      <a class="brand" href="#top">
+        <!-- Geometric cube mark inspired by the business card logo -->
+        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <polygon points="18,3 31,10.5 31,25.5 18,33 5,25.5 5,10.5" fill="#1b3a63"/>
+          <polygon points="18,3 31,10.5 18,18 5,10.5" fill="#63b3f2"/>
+          <polygon points="18,18 31,10.5 31,25.5 18,33" fill="#216bb3"/>
+          <polygon points="18,18 18,33 5,25.5 5,10.5" fill="#152f52"/>
+          <polygon points="18,10 25,14 25,22 18,26 11,22 11,14" fill="#d9ecfc" opacity="0.22"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">이성흠노무컨설팅</span>
+          <span class="brand-sub">산재보상팀 · LABOR LAW CONSULTING</span>
+        </div>
+      </a>
+      <nav class="desktop-nav" aria-label="주요 메뉴">
+        <a href="#specialty">상해·사고 분야</a>
+        <a href="#selfcheck">30초 자가진단</a>
+        <a href="#process">진행 절차</a>
+        <a href="#cases">해결 사례</a>
+        <a href="#faq">자주 묻는 질문</a>
+      </nav>
+      <a class="nav-cta" href="#consult">무료 상담 신청</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>갑작스러운 산재 상해·사고,<br /><span class="hl">초동 대응이 보상을 바꿉니다.</span></h1>
+          <p class="lead">추락·협착·절단·골절·화상·출퇴근 사고까지. 사고 직후 증거 확보와 초진기록 점검부터 요양·휴업급여, 적정 장해등급, 근재·손해배상까지 상해 사고만 전담해 대응합니다.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="tel:01095990884">010-9599-0884 바로 상담</a>
+            <a class="btn btn-ghost" href="#selfcheck">30초 산재 자가진단</a>
+          </div>
+        </div>
+        <aside class="namecard" aria-label="담당자 정보">
+          <p class="nc-role">산재보상팀 / 실장</p>
+          <p class="nc-name">김 범 준</p>
+          <a class="nc-phone" href="tel:01095990884">010-9599-0884</a>
+          <div class="nc-lines">
+            <div><strong>F</strong> 0504-000-6619 &nbsp; <strong>K</strong> 카톡 bumsha</div>
+            <div><strong>E</strong> bumshe@naver.com</div>
+            <div><strong>A</strong> 경기도 용인시 기흥구 동백4로 6, 6층 673호 (중동, 대성빌딩)</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="specialty">
+      <div class="container">
+        <div class="sec-head">
+          <h2>상해·사고 전문 분야</h2>
+          <p>각 항목을 누르면 사고 직후 꼭 챙겨야 할 핵심 포인트가 펼쳐집니다.</p>
+        </div>
+        <div class="cards-grid">
+          <button type="button" class="spec-card" aria-expanded="false" onclick="toggleSpec(this)">
+            <div class="spec-top">
+              <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 19h20L12 2z"/><path d="M12 9v4M12 17h.01"/></svg>
+              <h3 class="spec-title">추락·전도·낙하 골절 사고</h3>
+            </div>
+            <p class="spec-desc">비계·사다리·개구부 추락, 미끄러짐, 자재 낙하로 인한 골절·뇌진탕·척추 손상</p>
+            <div class="spec-detail">
+              <ul>
+                <li>현장 사진·CCTV·목격 동료 진술 초동 확보</li>
+                <li>응급실·정형외과 초진기록에 현장 재해 경위 정확히 기재</li>
+                <li>원청·하청 구조에서 산재 적용 사업장 특정</li>
+              </ul>
+            </div>
+          </button>
+
+          <button type="button" class="spec-card" aria-expanded="false" onclick="toggleSpec(this)">
+            <div class="spec-top">
+              <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              <h3 class="spec-title">협착·절단·기계·화상 재해</h3>
+            </div>
+            <p class="spec-desc">굴착기·지게차·절단기 협착, 수지 절단, 감전·화상 등 중증 외상 대응</p>
+            <div class="spec-detail">
+              <ul>
+                <li>응급 수술·입원 치료 중 추가상병 누락 여부 점검</li>
+                <li>수술·재활 단계별 간병급여·휴업급여 청구 안내</li>
+                <li>기계 결함·안전조치 미흡 시 근재·민사 손해배상 검토</li>
+              </ul>
+            </div>
+          </button>
+
+          <button type="button" class="spec-card" aria-expanded="false" onclick="toggleSpec(this)">
+            <div class="spec-top">
+              <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
+              <h3 class="spec-title">일용직·미가입·공상 대응</h3>
+            </div>
+            <p class="spec-desc">4대보험 미가입, 계약서 미작성, 사업주 반대·공상 합의 요구 상황</p>
+            <div class="spec-detail">
+              <ul>
+                <li>일당 입금내역·출퇴근 문자로 근로자성 입증</li>
+                <li>사업주 날인 없이도 근로복지공단 직접 접수</li>
+                <li>불리한 공상 합의서 서명 전 보상 차액 사전 검토</li>
+              </ul>
+            </div>
+          </button>
+
+          <button type="button" class="spec-card" aria-expanded="false" onclick="toggleSpec(this)">
+            <div class="spec-top">
+              <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>
+              <h3 class="spec-title">출퇴근·업무 중 교통사고</h3>
+            </div>
+            <p class="spec-desc">현장 이동·자재 운반·출퇴근 경로 교통사고(자동차보험·산재 비교)</p>
+            <div class="spec-detail">
+              <ul>
+                <li>산재보험과 자동차보험 중 유리한 보상 구조 비교</li>
+                <li>과실 비율이 높더라도 산재로 치료·휴업급여 확보</li>
+                <li>가해자 보험사와 중복·초과 손해 정산 연계</li>
+              </ul>
+            </div>
+          </button>
+
+          <button type="button" class="spec-card" aria-expanded="false" onclick="toggleSpec(this)">
+            <div class="spec-top">
+              <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 15h6M9 11h2"/></svg>
+              <h3 class="spec-title">장해등급 판정·재요양</h3>
+            </div>
+            <p class="spec-desc">골절·인대·절단 치료 종결 후 적정 장해등급 확보 및 이의제기</p>
+            <div class="spec-detail">
+              <ul>
+                <li>관절 운동범위·흉터·신경 손상 측정 기준 사전 점검</li>
+                <li>장해등급 하향 판정 시 심사·재심사 청구</li>
+                <li>재수술·증상 악화 시 재요양 및 추가상병 신청</li>
+              </ul>
+            </div>
+          </button>
+
+          <button type="button" class="spec-card" aria-expanded="false" onclick="toggleSpec(this)">
+            <div class="spec-top">
+              <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <h3 class="spec-title">근재보험·손해배상·유족급여</h3>
+            </div>
+            <p class="spec-desc">중대 상해·사망 사고 시 산재 초과 손해(위자료 등) 별도 청구</p>
+            <div class="spec-detail">
+              <ul>
+                <li>산재급여 외 근재보험·사업주 민사 배상 연계 검토</li>
+                <li>중대 사고 유족급여·장의비 신속 청구 지원</li>
+                <li>원청·하청 안전관리 책임 소명 자료 정리</li>
+              </ul>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="selfcheck" class="alt">
+      <div class="container">
+        <div class="sec-head">
+          <h2>30초 산재 자가진단</h2>
+          <p>현재 상황을 눌러 보시면 신청 가능 여부와 바로 챙길 서류를 안내합니다.</p>
+        </div>
+        <div class="checker">
+          <div class="q-block">
+            <span class="q-label">1. 근무 형태는 어떻게 되나요?</span>
+            <div class="opt-row" data-group="work">
+              <button type="button" class="opt-btn selected" data-val="일용직">건설 일용직</button>
+              <button type="button" class="opt-btn" data-val="정규직">정규직·계약직</button>
+              <button type="button" class="opt-btn" data-val="특수고용">장비·화물·특수고용</button>
+              <button type="button" class="opt-btn" data-val="미가입">미신고·4대보험 없음</button>
+            </div>
+          </div>
+          <div class="q-block">
+            <span class="q-label">2. 어떤 사고인가요?</span>
+            <div class="opt-row" data-group="type">
+              <button type="button" class="opt-btn selected" data-val="사고">추락·협착·골절 등 현장 사고</button>
+              <button type="button" class="opt-btn" data-val="출퇴근">출퇴근·업무 중 교통사고</button>
+              <button type="button" class="opt-btn" data-val="장해">치료 후 장해·재요양·불승인</button>
+            </div>
+          </div>
+          <div class="q-block">
+            <span class="q-label">3. 사업주(팀장·회사)는 동의하나요?</span>
+            <div class="opt-row" data-group="boss">
+              <button type="button" class="opt-btn selected" data-val="비협조">반대·연락두절·공상 제안</button>
+              <button type="button" class="opt-btn" data-val="동의">산재 처리에 동의</button>
+              <button type="button" class="opt-btn" data-val="모름">아직 이야기 못 함</button>
+            </div>
+          </div>
+
+          <div id="checkResult" class="check-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="sec-head">
+          <h2>진행 절차</h2>
+          <p>처음부터 끝까지 복잡한 서류와 공단 대응을 함께 정리합니다.</p>
+        </div>
+        <div class="steps">
+          <div class="step-box">
+            <div class="step-num">01</div>
+            <h3>무료 초기 상담</h3>
+            <p>전화 또는 병원·현장 방문으로 사고 경위와 가능성을 점검합니다.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">02</div>
+            <h3>증거·기록 확보</h3>
+            <p>초진기록, 출퇴근·일당 내역, 사진과 목격자 진술을 정리합니다.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">03</div>
+            <h3>공단 접수·대응</h3>
+            <p>요양급여 신청서 작성 및 근로복지공단 조사 과정을 지원합니다.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">04</div>
+            <h3>급여 수령 안내</h3>
+            <p>치료비·휴업급여·평균임금 산정이 누락 없이 적용되도록 확인합니다.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">05</div>
+            <h3>장해·종결 마무리</h3>
+            <p>적정 장해등급 판정 및 필요 시 추가 보상·심사청구로 이어갑니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases" class="alt">
+      <div class="container">
+        <div class="sec-head">
+          <h2>실제 해결 사례</h2>
+          <p>현장 상해·사고 처리부터 평균임금 정정, 협업 변호사·손해사정법인 연계까지 마무리한 사례입니다.</p>
+        </div>
+        <div class="case-grid">
+          <article class="case-card">
+            <span class="case-tag">비계 추락 · 평균임금 증액</span>
+            <h3>건설 비계 추락사고 (척추 기기고정 · 비뇨기과)</h3>
+            <p>당초 일당 25만 원으로 잘못 산정된 평균임금을 일당 30만 원으로 증액 신청해 재책정받았고, 장해보상까지 마친 뒤 현재 협업 변호사 사무실에서 근재보험을 진행 중입니다.</p>
+            <div class="case-result">일당 30만 원 재책정 · 장해보상 완료 · 근재 진행 중</div>
+          </article>
+          <article class="case-card">
+            <span class="case-tag">종골골절 · 소규모 현장</span>
+            <h3>종골골절 산재 승인·휴업·장해보상</h3>
+            <p>소규모 현장 종골골절 사고로 산재 승인과 휴업급여, 장해보상까지 마무리했습니다. 근재보험이 가입되지 않은 현장임을 확인해 산재 보상 절차를 최종 완료했습니다.</p>
+            <div class="case-result">산재 승인 · 휴업급여 · 장해보상 완료</div>
+          </article>
+          <article class="case-card">
+            <span class="case-tag">요골원위부 골절 · 개인보험 연계</span>
+            <h3>요골원위부 골절 산재 및 후유장해 보상</h3>
+            <p>근재보험이 없는 소규모 사업장 사고로 산재 장해보상을 마친 뒤, 개인보험을 확인해 협업 손해사정법인·변호사 사무실 선택 연계를 통해 개인보험 후유장해까지 완료했습니다.</p>
+            <div class="case-result">산재 장해보상 · 개인보험 후유장해 완료</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="consult">
+      <div class="container">
+        <div class="sec-head">
+          <h2>무료 1:1 상담 신청</h2>
+          <p>직통 전화·이메일로 바로 연결하거나, 아래에 접수 내용을 남겨 두실 수 있습니다.</p>
+        </div>
+        <div class="consult-grid">
+          <div class="form-card">
+            <form id="consultForm">
+              <div class="field">
+                <label for="cName">성함</label>
+                <input id="cName" type="text" placeholder="예: 홍길동" required />
+              </div>
+              <div class="field">
+                <label for="cPhone">연락처</label>
+                <input id="cPhone" type="tel" placeholder="예: 010-1234-5678" required />
+              </div>
+              <div class="field">
+                <label for="cType">사고 유형</label>
+                <select id="cType">
+                  <option>추락·전도·낙하 골절 사고</option>
+                  <option>협착·절단·기계·화상 재해</option>
+                  <option>일용직·미가입·공상 제안</option>
+                  <option>출퇴근·업무 중 교통사고</option>
+                  <option>장해등급·재요양·이의제기</option>
+                  <option>근재보험·손해배상·유족급여</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cNote">사고 내용 (시기·부위·현재 상태)</label>
+                <textarea id="cNote" placeholder="예: 지난주 현장에서 사다리 작업 중 넘어져 발목이 골절됐습니다."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">상담 내역 저장하기</button>
+              <div id="submitMsg" class="submit-msg">상담 내용이 이 페이지에 저장되었습니다. 급하신 경우 <strong>010-9599-0884</strong>로 바로 전화 주세요.</div>
+            </form>
+
+            <div class="saved-list" id="savedWrap" style="display:none;">
+              <strong style="font-size:13.5px;">저장된 상담 내역</strong>
+              <div id="savedList" style="margin-top:8px;"></div>
+            </div>
+          </div>
+
+          <aside class="info-card">
+            <h3>이성흠노무컨설팅 · 산재보상팀</h3>
+            <div class="info-row">
+              <span>담당자</span>
+              김범준 실장
+            </div>
+            <div class="info-row">
+              <span>휴대전화 (직통 상담)</span>
+              <a href="tel:01095990884">010-9599-0884</a>
+            </div>
+            <div class="info-row">
+              <span>카카오톡 상담</span>
+              ID: bumsha
+            </div>
+            <div class="info-row">
+              <span>팩스</span>
+              0504-000-6619
+            </div>
+            <div class="info-row">
+              <span>이메일</span>
+              bumshe@naver.com
+            </div>
+            <div class="info-row">
+              <span>오시는 길</span>
+              경기도 용인시 기흥구 동백4로 6, 6층 673호 (중동, 대성빌딩)
+            </div>
+            <div class="info-row">
+              <span>페이지 수정 요청</span>
+              <a href="prompt:이성흠노무컨설팅 홈페이지에 실제 해결 사례나 추가 문구를 반영해 줘.">피클에게 사례·문구 추가 요청 →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="alt">
+      <div class="container">
+        <div class="sec-head">
+          <h2>자주 묻는 질문</h2>
+        </div>
+        <div class="faq-item open">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>사업주가 반대하거나 공상 처리하자고 해도 신청할 수 있나요?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-a">네, 가능합니다. 산재보험 신청은 근로자 본인의 고유 권리여서 사업주 동의나 날인 없이도 근로복지공단에 직접 접수할 수 있습니다.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>일용직이고 4대보험 미가입인데도 보상을 받나요?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-a">네. 산재보험은 미가입 사업장이라도 적용됩니다. 일당 입금내역, 출퇴근 문자, 작업 사진, 동료 진술 등으로 실제 근로 사실을 입증하면 됩니다.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>사고 직후 가장 먼저 해야 할 일은 무엇인가요?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-a">병원 진료 시 "일하다가 현장에서 다쳤다"는 사실을 정확히 말해서 초진기록에 남기고, 현장 사진과 동료 연락처, 일당 입금 내역을 보관해 두셔야 합니다.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>초기 상담이나 가능성 검토에도 비용이 드나요?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-a">초기 검토와 가능성 상담은 편하게 전화(010-9599-0884) 또는 이메일(bumshe@naver.com)로 문의해 주세요.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>이성흠노무컨설팅</strong> · 산재보상팀 김범준 실장</div>
+      <div>M. <a href="tel:01095990884">010-9599-0884</a> · 카톡 ID: bumsha · F. 0504-000-6619 · E. bumshe@naver.com</div>
+      <div>경기도 용인시 기흥구 동백4로 6, 6층 673호 (중동, 대성빌딩)</div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a class="mb-call" href="tel:01095990884">010-9599-0884 전화</a>
+    <a class="mb-ask" href="#consult">무료 상담 신청</a>
+  </div>
+
+  <script>
+    function toggleSpec(btn) {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      item.classList.toggle('open');
+    }
+
+    const state = { work: '일용직', type: '사고', boss: '비협조' };
+
+    function renderChecker() {
+      const box = document.getElementById('checkResult');
+      const docs = [];
+      let title = '산재 신청 검토 가능성이 높습니다';
+      let body = '';
+
+      if (state.work === '미가입' || state.work === '일용직') {
+        docs.push('일당 입금 내역(통장사본) 및 출퇴근·작업 지시 문자');
+      }
+      if (state.type === '사고') {
+        docs.push('응급실·정형외과 초진기록(현장 재해 경위 기재 확인)');
+        docs.push('현장 사진 및 목격 동료 연락처');
+        body = '급성 현장 사고는 초진기록과 현장 증거가 일치하면 승인 가능성이 매우 높습니다.';
+      } else if (state.type === '출퇴근') {
+        docs.push('사고 장소·시간 기록 및 현장 출근 동선 증빙');
+        docs.push('교통사고 접수증 또는 병원 초진기록');
+        body = '통상적인 경로와 방법의 출퇴근 사고라면 산재 적용 여부를 검토할 수 있습니다.';
+      } else {
+        docs.push('기존 공단 처분 통지서 및 장해진단서');
+        docs.push('주치의 소견서·검사 결과지');
+        title = '이의제기·재심사 검토가 필요합니다';
+        body = '불승인이나 장해등급 하향 판정은 기한(처분 통지일로부터 90일 이내)을 놓치지 않는 것이 가장 중요합니다.';
+      }
+
+      if (state.boss === '비협조') {
+        body += ' 사업주가 반대하거나 공상을 권유해도 본인 명의로 공단에 직접 신청할 수 있습니다.';
+      }
+
+      box.innerHTML =
+        '<h3>' + title + '</h3>' +
+        '<p>' + body + '</p>' +
+        '<ul>' + docs.map(d => '<li>' + d + '</li>').join('') + '</ul>';
+    }
+
+    document.querySelectorAll('.opt-row').forEach(row => {
+      row.addEventListener('click', e => {
+        const btn = e.target.closest('.opt-btn');
+        if (!btn) return;
+        row.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        state[row.dataset.group] = btn.dataset.val;
+        renderChecker();
+      });
+    });
+    renderChecker();
+
+    function loadSaved() {
+      const listEl = document.getElementById('savedList');
+      const wrap = document.getElementById('savedWrap');
+      const items = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('consult_')) {
+          try { items.push(JSON.parse(localStorage.getItem(k))); } catch (_) {}
+        }
+      }
+      items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      if (!items.length) {
+        wrap.style.display = 'none';
+        return;
+      }
+      wrap.style.display = 'block';
+      listEl.innerHTML = items.map(it =>
+        '<div class="saved-item"><strong>' + escapeHtml(it.name) + '</strong> · ' + escapeHtml(it.type) +
+        '<div class="meta">' + escapeHtml(it.phone) + ' · ' + escapeHtml(it.time) + '</div>' +
+        (it.note ? '<div style="margin-top:4px;">' + escapeHtml(it.note) + '</div>' : '') +
+        '</div>'
+      ).join('');
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    document.getElementById('consultForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('cName').value.trim();
+      const phone = document.getElementById('cPhone').value.trim();
+      const type = document.getElementById('cType').value;
+      const note = document.getElementById('cNote').value.trim();
+      if (!name || !phone) return;
+      const ts = Date.now();
+      const d = new Date(ts);
+      const time = (d.getMonth() + 1) + '/' + d.getDate() + ' ' +
+        String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      localStorage.setItem('consult_' + ts, JSON.stringify({ name, phone, type, note, time, ts }));
+      e.target.reset();
+      const msg = document.getElementById('submitMsg');
+      msg.classList.add('show');
+      setTimeout(() => msg.classList.remove('show'), 5000);
+      loadSaved();
+    });
+
+    loadSaved();
+  </script>
+</body>
+</html>
