@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>산재 평균임금·휴업급여·장해급여 간이 계산기 | 이성흠노무컨설팅 산재보상팀</title>
+  <meta name="description" content="산재 평균임금·휴업급여·장해급여를 무료로 간이 계산해 보세요. 상용직 3개월 급여, 일용직 일당(통상근로계수 0.73), 장해등급 1~14급별 장해보상연금·일시금을 2026년 최고·최저보상기준으로 추정합니다. 이성흠노무컨설팅 산재보상팀 010-9599-0884 · 카톡 bumsha." />
+  <meta name="keywords" content="산재 계산기,평균임금 계산기,휴업급여 계산기,장해급여 계산기,장해보상일시금,장해보상연금,통상근로계수 0.73,일용직 평균임금,최고보상기준,최저보상기준,산재보상,이성흠노무컨설팅,김범준" />
+  <meta name="robots" content="index,follow" />
+  <meta name="naver-site-verification" content="7064af410b9b887f781557156f112c7225751209" />
+  <link rel="canonical" href="https://bumsha1234-beep.github.io/calc.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="이성흠노무컨설팅 산재보상팀" />
+  <meta property="og:title" content="산재 평균임금·휴업급여·장해급여 간이 계산기 | 이성흠노무컨설팅 산재보상팀" />
+  <meta property="og:description" content="최근 3개월 급여 또는 일당으로 1일 평균임금·예상 휴업급여·장해등급별 예상 장해급여를 무료로 계산해 보세요. 직통 010-9599-0884 · 카톡 bumsha." />
+  <meta property="og:url" content="https://bumsha1234-beep.github.io/calc.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "산재 평균임금·휴업급여·장해급여 간이 계산기",
+    "url": "https://bumsha1234-beep.github.io/calc.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "isAccessibleForFree": true,
+    "description": "상용직 3개월 급여 또는 일용직 일당(통상근로계수 0.73)으로 산재 평균임금·예상 휴업급여·장해등급별 예상 장해급여를 추정하는 무료 간이 계산기",
+    "provider": {
+      "@type": "ProfessionalService",
+      "name": "이성흠노무컨설팅 산재보상팀",
+      "url": "https://bumsha1234-beep.github.io/",
+      "telephone": "+82-10-9599-0884",
+      "email": "bumshe@naver.com"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "산재 평균임금은 어떻게 계산하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "평균임금은 산정 사유가 발생한 날 이전 3개월 동안 지급된 임금 총액을 그 기간의 총일수로 나눈 금액입니다. 일용직은 일당에 통상근로계수 0.73을 곱해 산정하며, 같은 사업장에서 3개월 이상 계속 근무했거나 근로 형태가 상용근로자와 비슷하면 월급(상용직) 방식으로 산정됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "일용직인데 일당이 낮게 신고됐다면 어떻게 하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "일당 입금내역, 출퇴근·작업 지시 문자 등으로 실제 근무일수와 소득을 입증하면 통상근로계수 적용 제외를 신청하거나 실제 일당으로 평균임금 재책정을 검토할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "휴업급여는 얼마나 받을 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "휴업급여는 요양으로 취업하지 못한 기간에 대해 1일당 평균임금의 70퍼센트를 지급합니다. 1일 휴업급여가 최저보상기준의 80퍼센트(2026년 66,048원) 이하이면 저소득 근로자 특례가 적용되고, 산정 금액이 최저임금액(2026년 1일 82,560원)보다 적으면 최저임금액을 지급합니다. 취업하지 못한 기간이 3일 이내이면 지급되지 않습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "장해급여는 연금과 일시금 중 무엇을 받나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "장해등급 제1급부터 제3급까지는 장해보상연금으로만 지급되고, 제4급부터 제7급까지는 연금과 일시금 중 선택할 수 있으며, 제8급부터 제14급까지는 장해보상일시금으로 지급됩니다."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    /*
+      Visual concept (own-look.md):
+      Three possibilities:
+      1. Legal consultation desk with deep navy linen & steel nameplate.
+      2. Business card brought to life — crisp cool-white card stock with the exact
+         navy & geometric blue cube mark from 이성흠노무컨설팅.
+      3. Construction site incident dossier with bold numbered tabs.
+
+      Chosen: #2 + #1 — Deep Navy (#13263d) header/hero inspired by the business card's
+      "이성흠노무컨설팅" mark, paired with clean Cool Paper (#f4f7fb) body and Steel Blue
+      (#2169ad / #3d92dc) accents. Trustworthy, authoritative, tailored to their card.
+    */
+
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #e9eff6;
+      --ink: #132235;
+      --ink-muted: #46576c;
+      --ink-subtle: #64758a;
+      --navy: #12263f;
+      --navy-2: #1c385a;
+      --navy-ink: #f5f8fc;
+      --navy-muted: #c2d1e3;
+      --accent: #1f6bb3;
+      --accent-hover: #17548f;
+      --accent-bright: #4da3ee;
+      --accent-soft: #e6f1fb;
+      --border: #d2dce8;
+      --border-dark: rgba(255, 255, 255, 0.14);
+      --ok: #17664c;
+      --ok-soft: #e4f4ee;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(18, 38, 63, 0.06);
+      --font-display: 'Hahmlet', serif;
+      --font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1520;
+        --surface: #142030;
+        --surface-soft: #1b2b40;
+        --ink: #eff4fa;
+        --ink-muted: #c0cede;
+        --ink-subtle: #95a9bf;
+        --navy: #09111b;
+        --navy-2: #122236;
+        --navy-ink: #f4f8fc;
+        --navy-muted: #b5c7dc;
+        --accent: #4da3ee;
+        --accent-hover: #6cb4f2;
+        --accent-bright: #6cb4f2;
+        --accent-soft: rgba(77, 163, 238, 0.16);
+        --border: #26384e;
+        --border-dark: rgba(255, 255, 255, 0.12);
+        --ok: #5bc7a0;
+        --ok-soft: rgba(91, 199, 160, 0.14);
+        --shadow: none;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--navy);
+      color: var(--navy-ink);
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--navy-ink);
+      min-width: 0;
+    }
+    .brand svg { width: 28px; height: 28px; flex: 0 0 auto; }
+    .brand-text { min-width: 0; line-height: 1.15; }
+    .brand-name {
+      display: block;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--navy-muted);
+      letter-spacing: 0.04em;
+    }
+    nav.desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 20px;
+    }
+    nav.desktop-nav a {
+      color: var(--navy-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 4px;
+    }
+    nav.desktop-nav a:hover { color: #ffffff; }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 8px;
+      background: #216bb3;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-cta:active { transform: scale(0.98); }
+
+    @media (min-width: 920px) {
+      nav.desktop-nav { display: flex; }
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(155deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: var(--navy-ink);
+      padding: 44px 0 48px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+    @media (min-width: 820px) {
+      .hero { padding: 66px 0 70px; }
+      .hero-grid { grid-template-columns: 1.32fr 0.92fr; gap: 40px; }
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(27px, 4.9vw, 41px);
+      line-height: 1.28;
+      margin: 0 0 16px;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+    .hero h1 .hl { color: #71b8f5; }
+    .hero p.lead {
+      margin: 0 0 26px;
+      color: var(--navy-muted);
+      font-size: 15.5px;
+      max-width: 560px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: #216bb3;
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #195693; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--navy-ink);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+
+    /* Specialist Card in Hero */
+    .namecard {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .nc-role {
+      font-size: 13px;
+      color: #71b8f5;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+    .nc-name {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 2px;
+      letter-spacing: 0.06em;
+    }
+    .nc-phone {
+      display: inline-block;
+      font-size: 21px;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      margin: 4px 0 14px;
+    }
+    .nc-lines {
+      border-top: 1px solid var(--border-dark);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--navy-muted);
+    }
+    .nc-lines a { color: #d9e8f8; text-decoration: none; }
+    .nc-lines strong { color: #71b8f5; display: inline-block; width: 18px; }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    section.alt {
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-head { margin-bottom: 24px; }
+    .sec-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3.6vw, 28px);
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+    .sec-head p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 14.5px;
+    }
+
+    /* Specialty Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    }
+    @media (min-width: 920px) {
+      .cards-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .spec-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: left;
+      width: 100%;
+      font-family: var(--font-body);
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+    .spec-card:hover { border-color: var(--accent); }
+    .spec-card:active { transform: scale(0.99); }
+    .spec-card[aria-expanded="true"] { border-color: var(--accent); }
+    .spec-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .spec-icon { width: 22px; height: 22px; color: var(--accent); flex: 0 0 auto; }
+    .spec-title { font-size: 16px; font-weight: 700; margin: 0; flex: 1; }
+    .spec-desc { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
+    .spec-detail {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .spec-card[aria-expanded="true"] .spec-detail { display: block; }
+    .spec-detail ul { margin: 0; padding-left: 18px; }
+    .spec-detail li { margin-bottom: 4px; }
+
+    /* Self-Check Widget */
+    .checker {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .q-block { margin-bottom: 18px; }
+    .q-label {
+      display: block;
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-bottom: 8px;
+    }
+    .opt-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .opt-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .opt-btn.selected {
+      background: var(--navy);
+      color: var(--navy-ink);
+      border-color: var(--navy);
+      font-weight: 700;
+    }
+    .check-result {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(31, 107, 179, 0.28);
+      color: var(--ink);
+    }
+    .check-result h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      color: var(--accent);
+    }
+    .check-result p { margin: 0 0 8px; font-size: 14px; }
+    .check-result ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+
+    /* Process Timeline */
+    .steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 760px) {
+      .steps { grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    }
+    .step-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .step-box h3 { margin: 0 0 4px; font-size: 15px; }
+    .step-box p { margin: 0; font-size: 13px; color: var(--ink-muted); }
+
+    /* Cases */
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 760px) {
+      .case-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    }
+    .case-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .case-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .case-card h3 { margin: 0; font-size: 16px; line-height: 1.4; }
+    .case-card p { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
+    .case-result {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ok);
+    }
+
+    /* Consult Form */
+    .consult-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 820px) {
+      .consult-grid { grid-template-columns: 1.15fr 0.85fr; gap: 28px; }
+    }
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+    }
+    .field textarea { min-height: 104px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .submit-msg {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      background: var(--ok-soft);
+      color: var(--ink);
+      display: none;
+    }
+    .submit-msg.show { display: block; }
+    .saved-list {
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+    .saved-item {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .saved-item .meta { color: var(--ink-subtle); font-size: 12px; margin-top: 2px; }
+
+    .info-card {
+      background: var(--navy);
+      color: var(--navy-ink);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .info-card h3 {
+      font-family: var(--font-display);
+      margin: 0;
+      font-size: 19px;
+    }
+    .info-row {
+      border-top: 1px solid var(--border-dark);
+      padding-top: 12px;
+      font-size: 14px;
+    }
+    .info-row span {
+      display: block;
+      font-size: 12px;
+      color: var(--navy-muted);
+      margin-bottom: 2px;
+    }
+    .info-row a { color: #71b8f5; text-decoration: none; font-weight: 700; }
+
+    /* FAQ */
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: transparent;
+      border: 0;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+    .faq-a {
+      display: none;
+      padding: 12px 18px 16px;
+      font-size: 14px;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: var(--navy-muted);
+      padding: 28px 0 calc(28px + env(safe-area-inset-bottom));
+      font-size: 13px;
+    }
+    .footer-inner { display: flex; flex-direction: column; gap: 8px; }
+    .footer-inner a { color: #71b8f5; text-decoration: none; font-weight: 700; }
+
+    /* Mobile Fixed Action Bar */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      display: flex;
+      gap: 8px;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: var(--navy);
+      border-top: 1px solid var(--border-dark);
+    }
+    .mobile-bar a {
+      flex: 1;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+    .mb-call { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+    .mb-ask { background: #216bb3; color: #ffffff; }
+    @media (min-width: 820px) {
+      .mobile-bar { display: none; }
+      body { padding-bottom: 0; }
+    }
+
+    /* Calculator link banner */
+    .calc-link-banner {
+      margin-top: 14px;
+      background: var(--navy);
+      color: var(--navy-ink);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .calc-link-banner strong { display: block; font-size: 16px; }
+    .calc-link-banner span { display: block; font-size: 13.5px; color: var(--navy-muted); margin-top: 2px; }
+    @media (min-width: 760px) {
+      .calc-link-banner { flex-direction: row; align-items: center; justify-content: space-between; gap: 20px; }
+      .calc-link-banner .btn { flex: 0 0 auto; }
+    }
+
+    /* ===== Calculator page additions (calc.html) ===== */
+    .subbar {
+      background: var(--navy-2);
+      color: var(--navy-muted);
+      font-size: 13px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .subbar .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 14px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+    .subbar a { color: #d9e8f8; text-decoration: none; font-weight: 700; }
+    .subbar a:hover { color: #ffffff; }
+    .subbar strong { color: #71b8f5; }
+    @media (min-width: 820px) {
+      .subbar .back-link { display: none; }
+      .subbar .container { justify-content: flex-end; }
+    }
+
+    .hero.calc-hero { padding: 32px 0 34px; }
+    @media (min-width: 820px) { .hero.calc-hero { padding: 48px 0 50px; } }
+    .calc-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(25px, 4.6vw, 38px);
+      line-height: 1.3;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+    .calc-hero h1 .hl { color: #71b8f5; }
+    .calc-hero h1 .h1-sub {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy-muted);
+      letter-spacing: 0;
+      margin-top: 8px;
+    }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .hero-chips span {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy-muted);
+      border: 1px solid var(--border-dark);
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      padding: 5px 11px;
+      white-space: nowrap;
+    }
+
+    /* Calculator card */
+    .calc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .calc-step + .calc-step {
+      margin-top: 22px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .step-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .step-head h2 {
+      font-family: var(--font-body);
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
+    }
+    .step-head h2 .opt-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 8px;
+      margin-left: 6px;
+      vertical-align: 2px;
+    }
+    .seg { display: flex; gap: 8px; flex-wrap: wrap; }
+    .seg-btn {
+      flex: 1 1 140px;
+      min-height: 48px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .seg-btn.selected {
+      background: var(--navy);
+      color: var(--navy-ink);
+      border-color: var(--navy);
+      font-weight: 800;
+    }
+    .panel { display: none; margin-top: 14px; }
+    .panel.show { display: block; }
+    .field-row { display: grid; grid-template-columns: 1fr; gap: 0 12px; }
+    @media (min-width: 640px) {
+      .field-row.two { grid-template-columns: 1.35fr 0.9fr; }
+      .field-row.two .field { margin-bottom: 0; }
+    }
+    .input-unit { position: relative; }
+    .input-unit input { padding-right: 42px; }
+    .input-unit .unit {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-subtle);
+      font-size: 13.5px;
+      pointer-events: none;
+    }
+    .hint { font-size: 12.5px; color: var(--ink-subtle); margin: 8px 0 0; line-height: 1.55; }
+    .chips-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip-btn {
+      min-height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-muted);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .tip-box {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(31, 107, 179, 0.25);
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .tip-box strong { color: var(--accent); }
+    .tip-box ul { margin: 6px 0 0; padding-left: 18px; }
+    .tip-box li { margin-bottom: 4px; }
+
+    /* Result box */
+    .result-box {
+      margin-top: 22px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(31, 107, 179, 0.28);
+      padding: 18px;
+    }
+    .result-box .res-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 0 0 10px;
+      letter-spacing: 0.02em;
+    }
+    .res-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) {
+      .res-grid { grid-template-columns: repeat(3, 1fr); }
+      .res-grid.two { grid-template-columns: repeat(2, 1fr); }
+    }
+    .res-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      min-width: 0;
+    }
+    .res-item.highlight { border-color: var(--accent); }
+    .res-item .lbl { display: block; font-size: 12.5px; color: var(--ink-muted); font-weight: 600; }
+    .res-item .val {
+      display: block;
+      font-size: clamp(19px, 3vw, 23px);
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      margin-top: 2px;
+      word-break: keep-all;
+    }
+    .res-item.highlight .val { color: var(--accent); }
+    .res-item .sub { display: block; font-size: 12px; color: var(--ink-subtle); margin-top: 2px; line-height: 1.5; }
+    .res-notes { margin: 12px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.6; }
+    .res-notes li { margin-bottom: 4px; }
+    .res-empty { font-size: 14px; color: var(--ink-muted); margin: 0; line-height: 1.6; }
+
+    .legal-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+    .legal-box strong { color: var(--ink); }
+    .legal-box p { margin: 0 0 6px; }
+    .legal-box p:last-child { margin-bottom: 0; }
+
+    /* Review (lead magnet) */
+    .review-head { margin-bottom: 18px; }
+    .review-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--accent);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+    .review-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(21px, 3.4vw, 27px);
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+    }
+    .review-head p { margin: 0; color: var(--ink-muted); font-size: 14px; }
+    .req {
+      font-size: 11px;
+      font-weight: 700;
+      color: #b42318;
+      background: rgba(180, 35, 24, 0.09);
+      border-radius: 4px;
+      padding: 1px 5px;
+      margin-left: 4px;
+      vertical-align: 1px;
+    }
+    .consent-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .consent-row input {
+      width: 20px;
+      height: 20px;
+      margin: 2px 0 0;
+      flex: 0 0 auto;
+      accent-color: var(--accent);
+    }
+    .consent-row strong { color: var(--ink); }
+    .summary-box {
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      white-space: pre-line;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+    .form-actions { display: flex; flex-direction: column; gap: 10px; }
+    .btn-navy { background: var(--navy); color: var(--navy-ink); border-color: var(--navy); }
+    .btn-navy:hover { background: var(--navy-2); }
+    .btn-ok { background: var(--ok); color: #ffffff; }
+    .btn[disabled] { opacity: 0.7; cursor: default; }
+
+    /* Guide (details) */
+    details.guide-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    details.guide-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 18px;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+    details.guide-item summary::-webkit-details-marker { display: none; }
+    details.guide-item summary::after {
+      content: '+';
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 18px;
+      flex: 0 0 auto;
+    }
+    details.guide-item[open] summary::after { content: '–'; }
+    .guide-body {
+      padding: 12px 18px 16px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+      line-height: 1.65;
+    }
+    .guide-body p { margin: 0 0 8px; }
+    .guide-body p:last-child { margin-bottom: 0; }
+    .guide-body strong { color: var(--ink); }
+
+    @media (max-width: 420px) {
+      .brand-name { font-size: 15px; }
+      .nav-cta { padding: 0 11px; }
+      .calc-card { padding: 17px; }
+      .result-box { padding: 14px; }
+    }
+    @media (min-width: 820px) and (max-width: 919px) {
+      nav.desktop-nav { display: none; }
+    }
+</style>
+</head>
+<body>
+  <header>
+    <div class="container nav-row">
+      <a class="brand" href="/" aria-label="이성흠노무컨설팅 산재보상팀 홈으로">
+        <!-- Geometric cube mark inspired by the business card logo -->
+        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <polygon points="18,3 31,10.5 31,25.5 18,33 5,25.5 5,10.5" fill="#1b3a63"/>
+          <polygon points="18,3 31,10.5 18,18 5,10.5" fill="#63b3f2"/>
+          <polygon points="18,18 31,10.5 31,25.5 18,33" fill="#216bb3"/>
+          <polygon points="18,18 18,33 5,25.5 5,10.5" fill="#152f52"/>
+          <polygon points="18,10 25,14 25,22 18,26 11,22 11,14" fill="#d9ecfc" opacity="0.22"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">이성흠노무컨설팅</span>
+          <span class="brand-sub">산재보상팀 · LABOR LAW CONSULTING</span>
+        </div>
+      </a>
+      <nav class="desktop-nav" aria-label="주요 메뉴">
+        <a href="/">← 홈으로 돌아가기</a>
+        <a href="#calc">평균임금·휴업급여</a>
+        <a href="#disability">장해급여</a>
+        <a href="#cases">해결 사례</a>
+        <a href="#review">무료 검토</a>
+      </nav>
+      <a class="nav-cta" href="tel:01095990884">전화 상담</a>
+    </div>
+  </header>
+  <div class="subbar">
+    <div class="container">
+      <a class="back-link" href="/">← 홈으로 돌아가기</a>
+      <span>무료 상담 · 전화 <a href="tel:01095990884">010-9599-0884</a> · 카톡 <strong>bumsha</strong> · 이메일 <a href="mailto:bumshe@naver.com">bumshe@naver.com</a></span>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="hero calc-hero">
+      <div class="container">
+        <h1>산재 평균임금·휴업급여·장해급여 <span class="hl">간이 계산기</span> <span class="h1-sub">| 이성흠노무컨설팅 산재보상팀</span></h1>
+        <p class="lead">최근 3개월 급여 또는 일당을 입력하면 1일 평균임금, 예상 휴업급여, 장해등급별 예상 장해급여를 바로 계산해 드립니다. 2026년 고용노동부 고시 최고·최저보상기준 적용.</p>
+        <div class="hero-chips">
+          <span>2026년 기준</span>
+          <span>최고보상기준 1일 268,299원</span>
+          <span>최저보상기준 1일 82,560원</span>
+          <span>휴업급여 평균임금의 70%</span>
+          <span>일용직 통상근로계수 0.73</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="calc">
+      <div class="container">
+        <div class="calc-card">
+          <div class="calc-step">
+            <span class="step-label">STEP 1</span>
+            <div class="step-head"><h2>고용 형태를 선택하세요</h2></div>
+            <div class="seg" role="group" aria-label="고용 형태">
+              <button type="button" class="seg-btn selected" data-emp="monthly" aria-pressed="true">상용직(월급)</button>
+              <button type="button" class="seg-btn" data-emp="daily" aria-pressed="false">일용직(일당)</button>
+            </div>
+
+            <div class="panel show" id="panelMonthly">
+              <div class="field-row two">
+                <div class="field">
+                  <label for="totalPay">최근 3개월 총급여 (세전)</label>
+                  <div class="input-unit">
+                    <input id="totalPay" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 9,600,000" />
+                    <span class="unit">원</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="totalDays">산정 기간 총일수</label>
+                  <select id="totalDays">
+                    <option value="90">90일</option>
+                    <option value="91" selected>91일</option>
+                    <option value="92">92일</option>
+                  </select>
+                </div>
+              </div>
+              <p class="hint">평균임금 = 최근 3개월 동안 지급된 임금 총액 ÷ 그 기간의 총일수. 3개월이면 기간에 따라 보통 90~92일 사이이며, 상여금·수당 등 세전 급여를 모두 포함해 입력해 주세요.</p>
+            </div>
+
+            <div class="panel" id="panelDaily">
+              <div class="field" style="max-width: 320px; margin-bottom: 0;">
+                <label for="dailyWage">1일 일당</label>
+                <div class="input-unit">
+                  <input id="dailyWage" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 250,000" />
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <p class="hint">일용직 평균임금 = 1일 일당 × 통상근로계수 0.73 (산재보험법 시행령 제24조).</p>
+              <div class="tip-box">
+                <strong>실제 근무일수·소득 입증 시 증액 검토 포인트</strong>
+                <ul>
+                  <li>같은 사업장에서 <strong>3개월 이상 계속 근무</strong>했거나 근로 형태가 상용근로자와 비슷하면 월급(상용직) 방식(3개월 총급여 ÷ 총일수)으로 산정될 수 있습니다.</li>
+                  <li>1개월 이상 근무한 일용근로자는 실제 임금·근로일수 증명서류를 첨부해 통상근로계수 적용 제외를 신청할 수 있습니다(시행령 제24조제2항).</li>
+                  <li>일당이 실제보다 낮게 신고·산정됐다면 일당 입금내역, 출퇴근·작업 지시 문자 등으로 <strong>실제 일당</strong>을 입증해 재책정을 검토할 수 있습니다.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-step">
+            <span class="step-label">STEP 2</span>
+            <div class="step-head"><h2>요양(휴업) 예상 일수</h2></div>
+            <div class="field" style="max-width: 320px; margin-bottom: 0;">
+              <label for="leaveDays">요양으로 취업하지 못한 기간</label>
+              <div class="input-unit">
+                <input id="leaveDays" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 90" />
+                <span class="unit">일</span>
+              </div>
+            </div>
+            <div class="chips-row" aria-label="예상 일수 빠른 선택">
+              <button type="button" class="chip-btn" data-days="30">30일</button>
+              <button type="button" class="chip-btn" data-days="60">60일</button>
+              <button type="button" class="chip-btn" data-days="90">90일</button>
+              <button type="button" class="chip-btn" data-days="120">120일</button>
+              <button type="button" class="chip-btn" data-days="180">180일</button>
+            </div>
+            <p class="hint">요양(입원·통원 치료)으로 일하지 못한 기간을 적어 주세요. 휴업급여는 그 기간이 3일 이내이면 지급되지 않습니다.</p>
+
+            <div class="result-box" id="leaveResult" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="disability" class="alt">
+      <div class="container">
+        <div class="sec-head">
+          <h2>장해급여 예상 계산 (선택)</h2>
+          <p>치료가 끝난 뒤 장해등급이 정해지면, 위에서 계산한 1일 평균임금이 자동으로 연동되어 예상 장해급여를 보여 드립니다.</p>
+        </div>
+        <div class="calc-card">
+          <div class="field" style="max-width: 520px;">
+            <label for="grade">장해등급 (제1급~제14급)</label>
+            <select id="grade">
+              <option value="">장해등급을 선택하세요 (선택 항목)</option>
+              <option value="1">제1급 — 연금 329일분/년 (연금 원칙)</option>
+              <option value="2">제2급 — 연금 291일분/년 (연금 원칙)</option>
+              <option value="3">제3급 — 연금 257일분/년 (연금 원칙)</option>
+              <option value="4">제4급 — 연금 224일분/년 또는 일시금 1,012일분</option>
+              <option value="5">제5급 — 연금 193일분/년 또는 일시금 869일분</option>
+              <option value="6">제6급 — 연금 164일분/년 또는 일시금 737일분</option>
+              <option value="7">제7급 — 연금 138일분/년 또는 일시금 616일분</option>
+              <option value="8">제8급 — 일시금 495일분</option>
+              <option value="9">제9급 — 일시금 385일분</option>
+              <option value="10">제10급 — 일시금 297일분</option>
+              <option value="11">제11급 — 일시금 220일분</option>
+              <option value="12">제12급 — 일시금 154일분</option>
+              <option value="13">제13급 — 일시금 99일분</option>
+              <option value="14">제14급 — 일시금 55일분</option>
+            </select>
+            <p class="hint">등급별 일수는 산업재해보상보험법 별표 2(장해급여표) 기준입니다. 제1~3급은 연금 원칙, 제4~7급은 연금·일시금 선택, 제8~14급은 일시금입니다.</p>
+          </div>
+
+          <div class="result-box" id="disResult" aria-live="polite"></div>
+
+          <div class="legal-box">
+            <p><strong>정확도·법적 고지</strong></p>
+            <p>본 계산기는 참고용 간이 추정치이며, 실제 산재 평균임금·최저/최고보상기준·장해등급·휴업급여는 근로복지공단 심사 결과 및 개별 근무·소득 증빙에 따라 달라질 수 있습니다.</p>
+            <p>적용 기준: 2026년 고용노동부 고시 최고보상기준 1일 268,299원 · 최저보상기준 1일 82,560원(최저임금 시간급 10,320원 × 8시간). 근거 법령: 산업재해보상보험법 제36조·제52조·제54조·제57조 및 별표 2, 같은 법 시행령 제23조·제24조.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="review">
+      <div class="container">
+        <div class="review-head">
+          <span class="review-badge">무료 검토</span>
+          <h2>평균임금이 낮게 나왔나요? 누락 수당·일당 증액 가능성 무료로 검토해 드립니다.</h2>
+          <p>계산기 입력값과 결과가 아래 신청서에 자동으로 첨부됩니다. 성함·연락처·한 줄 메모만 남겨 주시면 이메일 또는 문자로 확인해 드립니다.</p>
+        </div>
+        <div class="consult-grid">
+          <div class="form-card">
+            <form id="reviewForm" novalidate>
+              <div class="field-row two">
+                <div class="field">
+                  <label for="rvName">성함 (또는 닉네임) <span class="req">필수</span></label>
+                  <input id="rvName" name="성함" type="text" placeholder="예: 홍길동" autocomplete="name" />
+                </div>
+                <div class="field">
+                  <label for="rvPhone">연락처 <span class="req">필수</span></label>
+                  <input id="rvPhone" name="연락처" type="tel" placeholder="예: 010-1234-5678" autocomplete="tel" />
+                </div>
+              </div>
+              <div class="field" style="margin-top: 14px;">
+                <label for="rvMemo">사고·상병 한 줄 메모 <span class="req">필수</span></label>
+                <input id="rvMemo" name="사고상병메모" type="text" placeholder="예: 비계에서 추락해 발목 골절, 일당 25만 원으로 신고됨" />
+              </div>
+              <div class="field">
+                <label>계산기 입력값 · 결과 (자동 첨부)</label>
+                <div class="summary-box" id="calcSummary">계산기에서 값을 입력하면 함께 전송됩니다.</div>
+              </div>
+              <label class="consent-row" for="rvConsent">
+                <input id="rvConsent" type="checkbox" />
+                <span><strong>[필수] 개인정보 수집·이용에 동의합니다.</strong><br />수집·이용 항목: 성함(닉네임), 연락처, 사고·상병 메모, 계산기 입력값·결과 / 목적: 산재보상 무료 검토 및 회신 / 보유·이용 기간: 상담 목적 달성 후 지체 없이 파기(관계 법령에 따라 보존이 필요한 경우 제외). 동의를 거부할 권리가 있으며, 거부 시 무료 검토 접수가 제한됩니다.</span>
+              </label>
+              <div class="form-actions">
+                <button type="submit" id="reviewSubmitBtn" class="btn btn-primary" style="width:100%;">이메일로 무료 검토 신청하기</button>
+                <button type="button" id="smsDirectBtn" class="btn btn-navy" style="width:100%;">문자로 바로 보내기 (010-9599-0884)</button>
+              </div>
+              <div id="submitMsg" class="submit-msg" aria-live="polite"></div>
+              <div id="smsActionWrap" style="display:none; margin-top:10px;">
+                <a id="smsActionLink" class="btn btn-ok" href="sms:01095990884" style="width:100%;">방금 작성한 내용 문자로 추가 전송 →</a>
+              </div>
+              <p class="hint">이메일 자동 수신: bumshe@naver.com · 급한 문의는 <a href="tel:01095990884" style="color:var(--accent); font-weight:700;">010-9599-0884</a> 또는 카톡 <strong style="color:var(--ink);">bumsha</strong>.</p>
+            </form>
+          </div>
+
+          <aside class="info-card">
+            <h3>이성흠노무컨설팅 · 산재보상팀</h3>
+            <div class="info-row">
+              <span>담당자</span>
+              김범준 실장
+            </div>
+            <div class="info-row">
+              <span>휴대전화 (직통 상담)</span>
+              <a href="tel:01095990884">010-9599-0884</a>
+            </div>
+            <div class="info-row">
+              <span>카카오톡 상담</span>
+              ID: bumsha
+            </div>
+            <div class="info-row">
+              <span>이메일</span>
+              bumshe@naver.com
+            </div>
+            <div class="info-row">
+              <span>팩스</span>
+              0504-000-6619
+            </div>
+            <div class="info-row">
+              <span>오시는 길</span>
+              경기도 용인시 기흥구 동백4로 6, 6층 673호 (중동, 대성빌딩)
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases" class="alt">
+      <div class="container">
+        <div class="sec-head">
+          <h2>실제 해결 사례</h2>
+          <p>현장 상해·사고 처리부터 평균임금 정정, 협업 변호사·손해사정법인 연계까지 마무리한 사례입니다.</p>
+        </div>
+        <div class="case-grid">
+          <article class="case-card">
+            <span class="case-tag">비계 추락 · 평균임금 증액</span>
+            <h3>건설 비계 추락사고 (척추 기기고정 · 비뇨기과)</h3>
+            <p>당초 일당 25만 원으로 잘못 산정된 평균임금을 일당 30만 원으로 증액 신청해 재책정받았고, 장해보상까지 마친 뒤 현재 협업 변호사 사무실에서 근재보험을 진행 중입니다.</p>
+            <div class="case-result">일당 30만 원 재책정 · 장해보상 완료 · 근재 진행 중</div>
+          </article>
+          <article class="case-card">
+            <span class="case-tag">종골골절 · 소규모 현장</span>
+            <h3>종골골절 산재 승인·휴업·장해보상</h3>
+            <p>소규모 현장 종골골절 사고로 산재 승인과 휴업급여, 장해보상까지 마무리했습니다. 근재보험이 가입되지 않은 현장임을 확인해 산재 보상 절차를 최종 완료했습니다.</p>
+            <div class="case-result">산재 승인 · 휴업급여 · 장해보상 완료</div>
+          </article>
+          <article class="case-card">
+            <span class="case-tag">요골원위부 골절 · 개인보험 연계</span>
+            <h3>요골원위부 골절 산재 및 후유장해 보상</h3>
+            <p>근재보험이 없는 소규모 사업장 사고로 산재 장해보상을 마친 뒤, 개인보험을 확인해 협업 손해사정법인·변호사 사무실 선택 연계를 통해 개인보험 후유장해까지 완료했습니다.</p>
+            <div class="case-result">산재 장해보상 · 개인보험 후유장해 완료</div>
+          </article>
+        </div>
+        <p style="margin: 16px 0 0; font-size: 13.5px;"><a href="/#cases" style="color: var(--accent); font-weight: 700; text-decoration: none;">홈페이지에서 전체 내용 보기 →</a></p>
+      </div>
+    </section>
+
+    <section id="guide">
+      <div class="container">
+        <div class="sec-head">
+          <h2>계산 전 알아두면 좋은 점</h2>
+          <p>계산기가 어떤 기준으로 금액을 추정하는지 정리했습니다.</p>
+        </div>
+
+        <details class="guide-item" open>
+          <summary>산재 평균임금은 어떻게 계산하나요?</summary>
+          <div class="guide-body">
+            <p>평균임금은 산정 사유가 발생한 날 이전 3개월 동안 지급된 임금 총액을 그 기간의 총일수로 나눈 금액입니다(근로기준법 제2조, 산재보험법 제5조).</p>
+            <p>일용직은 일당에 <strong>통상근로계수 0.73</strong>을 곱해 산정하며(산재보험법 시행령 제24조), 같은 사업장에서 3개월 이상 계속 근무했거나 근로 형태가 상용근로자와 비슷하면 월급(상용직) 방식으로 산정됩니다(시행령 제23조).</p>
+          </div>
+        </details>
+
+        <details class="guide-item">
+          <summary>일용직인데 일당이 낮게 신고됐다면 어떻게 하나요?</summary>
+          <div class="guide-body">
+            <p>일당 입금내역, 출퇴근·작업 지시 문자 등으로 실제 근무일수와 소득을 입증하면 <strong>통상근로계수 적용 제외</strong>를 신청하거나 실제 일당으로 평균임금 재책정을 검토할 수 있습니다(시행령 제24조제2항).</p>
+            <p>실제로 건설 비계 추락사고에서 일당 25만 원으로 잘못 산정된 평균임금을 일당 30만 원으로 증액 신청해 재책정받은 사례가 있습니다.</p>
+          </div>
+        </details>
+
+        <details class="guide-item">
+          <summary>휴업급여는 얼마나 받을 수 있나요?</summary>
+          <div class="guide-body">
+            <p>휴업급여는 요양으로 취업하지 못한 기간에 대해 1일당 <strong>평균임금의 70%</strong>를 지급합니다(산재보험법 제52조).</p>
+            <p>1일 휴업급여가 최저보상기준의 80%(2026년 66,048원) 이하이면 <strong>저소득 근로자 특례</strong>가 적용되고(평균임금의 90%, 최대 66,048원), 산정 금액이 최저임금액(2026년 1일 82,560원)보다 적으면 최저임금액을 지급합니다(제54조). 취업하지 못한 기간이 3일 이내이면 지급되지 않습니다(제52조 단서).</p>
+          </div>
+        </details>
+
+        <details class="guide-item">
+          <summary>장해급여는 연금과 일시금 중 무엇을 받나요?</summary>
+          <div class="guide-body">
+            <p>장해등급 제1급부터 제3급까지는 <strong>장해보상연금</strong>으로만 지급되고, 제4급부터 제7급까지는 연금과 일시금 중 <strong>선택</strong>할 수 있으며, 제8급부터 제14급까지는 <strong>장해보상일시금</strong>으로 지급됩니다(산재보험법 제57조, 별표 2).</p>
+            <p>장해급여는 평균임금에 별표 2의 등급별 일수를 곱해 산정하며, 평균임금에는 최고보상기준(2026년 1일 268,299원)과 최저보상기준(2026년 1일 82,560원)이 함께 적용됩니다.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>이성흠노무컨설팅</strong> · 산재보상팀 김범준 실장</div>
+      <div>M. <a href="tel:01095990884">010-9599-0884</a> · 카톡 ID: bumsha · F. 0504-000-6619 · E. bumshe@naver.com</div>
+      <div>경기도 용인시 기흥구 동백4로 6, 6층 673호 (중동, 대성빌딩)</div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a class="mb-call" href="tel:01095990884">010-9599-0884 전화</a>
+    <a class="mb-ask" href="#review">무료 검토 신청</a>
+  </div>
+
+  <script>
+    /* ===== 산재 평균임금·휴업급여·장해급여 간이 계산기 (2026년 기준) ===== */
+    var MAX_WAGE = 268299;        // 최고보상기준 (1일) — 고용노동부고시 제2025-84호
+    var MIN_STANDARD = 82560;     // 최저보상기준 (1일) = 최저임금 시간급 10,320원 × 8시간
+    var LOW_INCOME_LINE = Math.round(MIN_STANDARD * 0.8); // 66,048원 (제54조제1항)
+    var WORK_COEF = 0.73;         // 일용근로자 통상근로계수
+
+    // 산업재해보상보험법 별표 2 (장해급여표) — 평균임금 기준 일수
+    // pension: 장해보상연금 1년분 일수(1~7급) / lump: 장해보상일시금 일수(1~14급)
+    // mode: pension(1~3급 연금만) / choice(4~7급 연금·일시금 선택) / lump(8~14급 일시금만)
+    var GRADE_TABLE = {
+      1: { mode: 'pension', pension: 329, lump: 1474 },
+      2: { mode: 'pension', pension: 291, lump: 1309 },
+      3: { mode: 'pension', pension: 257, lump: 1155 },
+      4: { mode: 'choice', pension: 224, lump: 1012 },
+      5: { mode: 'choice', pension: 193, lump: 869 },
+      6: { mode: 'choice', pension: 164, lump: 737 },
+      7: { mode: 'choice', pension: 138, lump: 616 },
+      8: { mode: 'lump', lump: 495 },
+      9: { mode: 'lump', lump: 385 },
+      10: { mode: 'lump', lump: 297 },
+      11: { mode: 'lump', lump: 220 },
+      12: { mode: 'lump', lump: 154 },
+      13: { mode: 'lump', lump: 99 },
+      14: { mode: 'lump', lump: 55 }
+    };
+
+    var empType = 'monthly';
+    function $(id) { return document.getElementById(id); }
+
+    function num(v) {
+      var digits = String(v == null ? '' : v).replace(/[^0-9]/g, '');
+      return digits ? parseInt(digits, 10) : 0;
+    }
+    function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
+    function krw(n) { return fmt(n) + '원'; }
+    function escapeHtml(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function getState() {
+      var st = { empType: empType, pay: 0, totalDays: 91, dailyWage: 0, raw: 0, leaveDays: 0, grade: '' };
+      if (empType === 'monthly') {
+        st.pay = num($('totalPay').value);
+        st.totalDays = parseInt($('totalDays').value, 10) || 91;
+        st.raw = st.pay / st.totalDays;
+      } else {
+        st.dailyWage = num($('dailyWage').value);
+        st.raw = st.dailyWage * WORK_COEF;
+      }
+      st.leaveDays = num($('leaveDays').value);
+      st.grade = $('grade').value;
+      return st;
+    }
+
+    function calcLeave(st) {
+      if (!(st.raw > 0)) return null;
+      var wageUsed = Math.min(st.raw, MAX_WAGE);
+      var dailyPay = wageUsed * 0.70;
+      var rule = 'standard';
+      if (dailyPay <= LOW_INCOME_LINE) {
+        dailyPay = Math.min(wageUsed * 0.90, LOW_INCOME_LINE);
+        rule = 'low90';
+        if (dailyPay < MIN_STANDARD) { dailyPay = MIN_STANDARD; rule = 'minwage'; }
+      }
+      return {
+        wageUsed: wageUsed,
+        capped: st.raw > MAX_WAGE,
+        dailyPay: dailyPay,
+        rule: rule,
+        total: dailyPay * st.leaveDays
+      };
+    }
+
+    function renderLeave(st) {
+      var box = $('leaveResult');
+      var lv = calcLeave(st);
+      if (!lv) {
+        box.innerHTML = '<p class="res-empty">' + (empType === 'monthly'
+          ? '최근 3개월 총급여(세전)를 입력하면 1일 평균임금과 예상 휴업급여를 바로 계산합니다.'
+          : '1일 일당을 입력하면 통상근로계수 0.73을 적용한 1일 평균임금과 예상 휴업급여를 바로 계산합니다.') + '</p>';
+        return;
+      }
+      var subWage = empType === 'monthly'
+        ? '총급여 ' + fmt(st.pay) + '원 ÷ ' + st.totalDays + '일'
+        : '일당 ' + fmt(st.dailyWage) + '원 × 0.73';
+      var subDaily = lv.rule === 'standard'
+        ? '평균임금의 70%'
+        : (lv.rule === 'low90' ? '저소득 특례(평균임금 90%) 적용' : '최저임금액(1일) 적용');
+
+      var totalHtml;
+      if (st.leaveDays > 0) {
+        totalHtml =
+          '<div class="res-item highlight">' +
+            '<span class="lbl">예상 휴업급여 합계 (' + fmt(st.leaveDays) + '일)</span>' +
+            '<strong class="val">' + krw(lv.total) + '</strong>' +
+            '<span class="sub">1일 ' + krw(lv.dailyPay) + ' × ' + fmt(st.leaveDays) + '일</span>' +
+          '</div>';
+      } else {
+        totalHtml =
+          '<div class="res-item highlight">' +
+            '<span class="lbl">예상 휴업급여 합계</span>' +
+            '<strong class="val" style="font-size:17px; color:var(--ink-muted);">요양 일수 입력 필요</strong>' +
+            '<span class="sub">STEP 2에 요양(휴업) 예상 일수를 입력해 주세요.</span>' +
+          '</div>';
+      }
+
+      var notes = [];
+      if (lv.capped) notes.push('입력하신 평균임금이 2026년 최고보상기준(1일 ' + fmt(MAX_WAGE) + '원)을 초과해 최고보상기준으로 계산했습니다.');
+      notes.push('휴업급여 = 1일 평균임금 × 70% (산재보험법 제52조). 평균임금이 최고보상기준(1일 ' + fmt(MAX_WAGE) + '원)을 넘으면 최고보상기준을 적용합니다.');
+      if (lv.rule === 'low90') notes.push('1일 휴업급여(70%)가 최저보상기준의 80%(' + fmt(LOW_INCOME_LINE) + '원) 이하라 저소득 근로자 특례를 적용했습니다: 평균임금의 90%, 최대 ' + fmt(LOW_INCOME_LINE) + '원 (제54조제1항).');
+      if (lv.rule === 'minwage') notes.push('저소득 특례로 산정한 금액이 최저임금액(1일 ' + fmt(MIN_STANDARD) + '원)보다 적어 최저임금액을 적용했습니다 (제54조제2항).');
+      notes.push('휴업급여는 요양으로 취업하지 못한 기간에 지급되며, 그 기간이 3일 이내이면 지급되지 않습니다(제52조 단서). 실제 지급액은 근로복지공단 결정에 따릅니다.');
+
+      box.innerHTML =
+        '<p class="res-title">평균임금 · 휴업급여 계산 결과</p>' +
+        '<div class="res-grid">' +
+          '<div class="res-item">' +
+            '<span class="lbl">추정 1일 평균임금</span>' +
+            '<strong class="val">' + krw(st.raw) + '</strong>' +
+            '<span class="sub">' + subWage + '</span>' +
+          '</div>' +
+          '<div class="res-item">' +
+            '<span class="lbl">예상 1일 휴업급여</span>' +
+            '<strong class="val">' + krw(lv.dailyPay) + '</strong>' +
+            '<span class="sub">' + subDaily + '</span>' +
+          '</div>' +
+          totalHtml +
+        '</div>' +
+        '<ul class="res-notes">' + notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>';
+    }
+
+    function renderDisability(st) {
+      var box = $('disResult');
+      var grade = st.grade;
+      if (!grade) {
+        box.innerHTML = '<p class="res-empty">장해등급을 선택하면 위에서 계산한 1일 평균임금이 자동으로 연동되어 예상 장해급여를 보여 드립니다. (선택 항목)</p>';
+        return;
+      }
+      if (!(st.raw > 0)) {
+        box.innerHTML = '<p class="res-empty">먼저 위 STEP 1에서 급여(또는 일당)를 입력해 1일 평균임금을 계산해 주세요. 입력하면 장해급여가 자동으로 연동됩니다.</p>';
+        return;
+      }
+      var g = GRADE_TABLE[grade];
+      var wageForDis = Math.min(Math.max(st.raw, MIN_STANDARD), MAX_WAGE);
+      var items = [];
+      var notes = [];
+
+      if (g.mode === 'pension' || g.mode === 'choice') {
+        var annual = wageForDis * g.pension;
+        items.push(
+          '<div class="res-item' + (g.mode === 'pension' ? ' highlight' : '') + '">' +
+            '<span class="lbl">장해보상연금 1년분 (연금 ' + g.pension + '일분)</span>' +
+            '<strong class="val">' + krw(annual) + '</strong>' +
+            '<span class="sub">월 환산 약 ' + krw(annual / 12) + ' · 매년 12등분 지급</span>' +
+          '</div>'
+        );
+      }
+      if (g.mode !== 'pension') {
+        var lump = wageForDis * g.lump;
+        items.push(
+          '<div class="res-item' + (g.mode === 'lump' ? ' highlight' : '') + '">' +
+            '<span class="lbl">장해보상일시금 (' + g.lump + '일분)</span>' +
+            '<strong class="val">' + krw(lump) + '</strong>' +
+            '<span class="sub">1일 평균임금 × ' + g.lump + '일</span>' +
+          '</div>'
+        );
+      }
+
+      if (g.mode === 'pension') {
+        notes.push('제' + grade + '급은 장해보상연금으로만 지급됩니다(산재보험법 제57조제3항). 별표 2의 일시금 일수(제1급 1,474일분 등)는 국외에 거주하는 외국인 근로자 등 예외에만 적용됩니다.');
+      } else if (g.mode === 'choice') {
+        notes.push('제' + grade + '급은 장해보상연금과 장해보상일시금 중 선택할 수 있습니다(산재보험법 제57조제3항). 위 두 금액을 비교해 보세요.');
+      } else {
+        notes.push('제' + grade + '급은 장해보상일시금으로 지급됩니다(산재보험법 제57조, 별표 2).');
+      }
+
+      if (st.raw < MIN_STANDARD) {
+        notes.push('입력하신 평균임금이 2026년 최저보상기준(1일 ' + fmt(MIN_STANDARD) + '원)보다 낮아 최저보상기준을 적용했습니다. 최저보상기준은 장해급여 산정에 적용됩니다.');
+      } else if (st.raw > MAX_WAGE) {
+        notes.push('입력하신 평균임금이 2026년 최고보상기준(1일 ' + fmt(MAX_WAGE) + '원)을 초과해 최고보상기준을 적용했습니다.');
+      } else {
+        notes.push('장해급여 산정 평균임금: 1일 ' + krw(wageForDis) + ' (최저보상기준 ' + fmt(MIN_STANDARD) + '원 ~ 최고보상기준 ' + fmt(MAX_WAGE) + '원 범위 적용)');
+      }
+      notes.push('장해보상연금은 매년 전체 근로자 임금 평균액의 증감률 등에 따라 증감될 수 있으며, 지급 도중 수급권이 소멸하면 일시금과의 차액을 정산합니다.');
+      notes.push('실제 장해등급과 지급 여부는 치료 종결 후 근로복지공단의 장해등급 판정 결과에 따릅니다.');
+
+      box.innerHTML =
+        '<p class="res-title">장해급여 예상 결과 · 제' + grade + '급</p>' +
+        '<div class="res-grid' + (items.length === 2 ? ' two' : '') + '">' + items.join('') + '</div>' +
+        '<ul class="res-notes">' + notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>';
+    }
+
+    function buildSummaryText() {
+      var st = getState();
+      var lines = [];
+      lines.push('■ 고용형태: ' + (st.empType === 'monthly' ? '상용직(월급)' : '일용직(일당)'));
+      if (st.empType === 'monthly') {
+        lines.push('· 최근 3개월 총급여(세전): ' + (st.pay ? fmt(st.pay) + '원' : '(미입력)'));
+        lines.push('· 산정 기간 총일수: ' + st.totalDays + '일');
+      } else {
+        lines.push('· 1일 일당: ' + (st.dailyWage ? fmt(st.dailyWage) + '원' : '(미입력)') + ' (통상근로계수 0.73 적용)');
+      }
+      lines.push('· 추정 1일 평균임금: ' + (st.raw > 0 ? krw(st.raw) : '(미계산)'));
+      if (st.raw > 0) {
+        var lv = calcLeave(st);
+        lines.push('· 요양(휴업) 예상 일수: ' + (st.leaveDays > 0 ? st.leaveDays + '일' : '(미입력)'));
+        lines.push('· 예상 1일 휴업급여: ' + krw(lv.dailyPay));
+        if (st.leaveDays > 0) lines.push('· 예상 휴업급여 합계: ' + krw(lv.total));
+        if (st.grade) {
+          var g = GRADE_TABLE[st.grade];
+          var w = Math.min(Math.max(st.raw, MIN_STANDARD), MAX_WAGE);
+          lines.push('■ 장해등급: 제' + st.grade + '급');
+          if (g.pension) lines.push('· 장해보상연금 1년분: ' + krw(w * g.pension) + ' (월 환산 약 ' + krw(w * g.pension / 12) + ')');
+          if (g.mode !== 'pension') lines.push('· 장해보상일시금: ' + krw(w * g.lump));
+        }
+      }
+      return lines.join('\n');
+    }
+
+    function update() {
+      var st = getState();
+      renderLeave(st);
+      renderDisability(st);
+      $('calcSummary').textContent = buildSummaryText();
+    }
+
+    /* ----- 고용 형태 전환 ----- */
+    document.querySelectorAll('.seg-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        empType = btn.dataset.emp;
+        document.querySelectorAll('.seg-btn').forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('selected', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        $('panelMonthly').classList.toggle('show', empType === 'monthly');
+        $('panelDaily').classList.toggle('show', empType === 'daily');
+        update();
+      });
+    });
+
+    /* ----- 숫자 입력 (천 단위 콤마) ----- */
+    function attachNumberInput(input) {
+      input.addEventListener('input', function () {
+        var raw = input.value.replace(/[^0-9]/g, '');
+        if (!raw) { input.value = ''; }
+        else { input.value = parseInt(raw, 10).toLocaleString('ko-KR'); }
+        update();
+      });
+    }
+    attachNumberInput($('totalPay'));
+    attachNumberInput($('dailyWage'));
+    attachNumberInput($('leaveDays'));
+
+    $('totalDays').addEventListener('change', update);
+    $('grade').addEventListener('change', update);
+
+    document.querySelectorAll('.chip-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        $('leaveDays').value = btn.dataset.days;
+        update();
+      });
+    });
+
+    /* ----- 무료 검토 신청 (FormSubmit + SMS) ----- */
+    function showMsg(html, isError) {
+      var msg = $('submitMsg');
+      msg.innerHTML = html;
+      msg.style.background = isError ? 'rgba(185, 28, 28, 0.12)' : 'var(--ok-soft)';
+      msg.classList.add('show');
+    }
+
+    function validateReview() {
+      var name = $('rvName').value.trim();
+      var phone = $('rvPhone').value.trim();
+      var memo = $('rvMemo').value.trim();
+      if (!name) { showMsg('성함(또는 닉네임)을 입력해 주세요.', true); $('rvName').focus(); return null; }
+      if (!phone) { showMsg('연락처를 입력해 주세요.', true); $('rvPhone').focus(); return null; }
+      if (!memo) { showMsg('사고·상병 한 줄 메모를 입력해 주세요.', true); $('rvMemo').focus(); return null; }
+      if (!$('rvConsent').checked) { showMsg('개인정보 수집·이용에 동의해 주셔야 무료 검토 접수가 가능합니다.', true); $('rvConsent').focus(); return null; }
+      return { name: name, phone: phone, memo: memo };
+    }
+
+    function buildSmsHref(v, summary) {
+      var lines = [
+        '[이성흠노무컨설팅 산재 계산기 무료 검토 신청]',
+        '성함: ' + v.name,
+        '연락처: ' + v.phone,
+        '사고·상병 메모: ' + v.memo,
+        '',
+        summary
+      ];
+      return 'sms:01095990884?body=' + encodeURIComponent(lines.join('\n'));
+    }
+
+    $('smsDirectBtn').addEventListener('click', function () {
+      var v = validateReview();
+      if (!v) return;
+      window.location.href = buildSmsHref(v, buildSummaryText());
+    });
+
+    $('reviewForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var v = validateReview();
+      if (!v) return;
+      var summary = buildSummaryText();
+      var empLabel = empType === 'monthly' ? '상용직(월급)' : '일용직(일당)';
+      $('smsActionLink').href = buildSmsHref(v, summary);
+
+      var btn = $('reviewSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = '접수 전송 중...';
+      showMsg('이메일(bumshe@naver.com)로 무료 검토 신청을 전송하고 있습니다...', false);
+
+      try {
+        var res = await fetch('https://formsubmit.co/ajax/bumshe@naver.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: '[산재 계산기 무료 검토] ' + v.name + ' / ' + empLabel,
+            _template: 'table',
+            _captcha: 'false',
+            성함: v.name,
+            연락처: v.phone,
+            사고상병메모: v.memo,
+            고용형태: empLabel,
+            계산기입력결과: summary,
+            개인정보동의: '동의함'
+          })
+        });
+        var data = await res.json().catch(function () { return {}; });
+        $('smsActionWrap').style.display = 'block';
+        if (res.ok && (data.success === 'true' || data.success === true || !data.message || String(data.message).toLowerCase().indexOf('activation') !== -1)) {
+          if (data.message && String(data.message).toLowerCase().indexOf('activation') !== -1) {
+            showMsg('초기 연동 메일이 <strong>bumshe@naver.com</strong>으로 발송되었습니다. 메일함에서 <strong>Activate Form</strong>을 1회 눌러 주시면 이후 모든 신청이 자동 수신됩니다. 급하시면 아래 <strong>문자로 추가 전송</strong>을 눌러 주세요.', false);
+          } else {
+            showMsg('무료 검토 신청이 <strong>bumshe@naver.com</strong>으로 정상 접수되었습니다. 급하시면 아래 버튼으로 문자도 함께 보내 주세요.', false);
+          }
+          e.target.reset();
+        } else {
+          showMsg('이메일 자동 전송이 지연되었습니다. 아래 <strong>문자로 추가 전송</strong> 버튼을 누르시거나 <strong>010-9599-0884</strong>로 바로 연락 주세요.', true);
+        }
+      } catch (err) {
+        $('smsActionWrap').style.display = 'block';
+        showMsg('네트워크 또는 환경 제한으로 이메일 전송을 확인하지 못했습니다. 아래 <strong>문자로 추가 전송</strong> 버튼을 누르시거나 <strong>010-9599-0884</strong>로 바로 연락 주세요.', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '이메일로 무료 검토 신청하기';
+      }
+    });
+
+    update();
+  </script>
+</body>
+</html>

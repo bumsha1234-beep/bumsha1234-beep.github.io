@@ -186,7 +186,7 @@
     }
     .nav-cta:active { transform: scale(0.98); }
 
-    @media (min-width: 820px) {
+    @media (min-width: 920px) {
       nav.desktop-nav { display: flex; }
     }
 
@@ -644,6 +644,24 @@
       .mobile-bar { display: none; }
       body { padding-bottom: 0; }
     }
+
+    /* Calculator link banner */
+    .calc-link-banner {
+      margin-top: 14px;
+      background: var(--navy);
+      color: var(--navy-ink);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .calc-link-banner strong { display: block; font-size: 16px; }
+    .calc-link-banner span { display: block; font-size: 13.5px; color: var(--navy-muted); margin-top: 2px; }
+    @media (min-width: 760px) {
+      .calc-link-banner { flex-direction: row; align-items: center; justify-content: space-between; gap: 20px; }
+      .calc-link-banner .btn { flex: 0 0 auto; }
+    }
   </style>
 </head>
 <body>
@@ -666,6 +684,7 @@
       <nav class="desktop-nav" aria-label="주요 메뉴">
         <a href="#specialty">상해·사고 분야</a>
         <a href="#selfcheck">30초 자가진단</a>
+        <a href="/calc.html">평균임금 계산기</a>
         <a href="#process">진행 절차</a>
         <a href="#cases">해결 사례</a>
         <a href="#faq">자주 묻는 질문</a>
@@ -683,6 +702,7 @@
           <div class="hero-actions">
             <a class="btn btn-primary" href="tel:01095990884">010-9599-0884 바로 상담</a>
             <a class="btn btn-ghost" href="#selfcheck">30초 산재 자가진단</a>
+            <a class="btn btn-ghost" href="/calc.html">무료 평균임금·휴업급여 계산기 →</a>
           </div>
         </div>
         <aside class="namecard" aria-label="담당자 정보">
@@ -832,6 +852,13 @@
           </div>
 
           <div id="checkResult" class="check-result" aria-live="polite"></div>
+        </div>
+        <div class="calc-link-banner">
+          <div>
+            <strong>내 산재 급여가 궁금하신가요?</strong>
+            <span>최근 3개월 급여·일당으로 1일 평균임금, 예상 휴업급여, 장해등급별 예상 장해급여를 바로 계산해 보세요.</span>
+          </div>
+          <a class="btn btn-primary" href="/calc.html">무료 평균임금·휴업급여 계산기 →</a>
         </div>
       </div>
     </section>
