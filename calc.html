@@ -297,6 +297,20 @@
       border-color: rgba(255, 255, 255, 0.3);
     }
     .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .btn-outline:hover { background: var(--accent-soft); }
+    .kakao-line {
+      margin: 12px 0 0;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+    .kakao-line strong { color: var(--ink); }
 
     /* Specialist Card in Hero */
     .namecard {
@@ -1218,7 +1232,7 @@
         <div class="review-head">
           <span class="review-badge">무료 검토</span>
           <h2>평균임금이 낮게 나왔나요? 누락 수당·일당 증액 가능성 무료로 검토해 드립니다.</h2>
-          <p>계산기 입력값과 결과가 아래 신청서에 자동으로 첨부됩니다. 성함·연락처·한 줄 메모만 남겨 주시면 이메일 또는 문자로 확인해 드립니다.</p>
+          <p>계산기 입력값과 결과가 아래 신청서에 자동으로 첨부됩니다. 성함·연락처·한 줄 메모만 남기고 문자로 바로 보내 주시면 확인해 드립니다. 전화·카톡 상담도 가능합니다.</p>
         </div>
         <div class="consult-grid">
           <div class="form-card">
@@ -1246,14 +1260,13 @@
                 <span><strong>[필수] 개인정보 수집·이용에 동의합니다.</strong><br />수집·이용 항목: 성함(닉네임), 연락처, 사고·상병 메모, 계산기 입력값·결과 / 목적: 산재보상 무료 검토 및 회신 / 보유·이용 기간: 상담 목적 달성 후 지체 없이 파기(관계 법령에 따라 보존이 필요한 경우 제외). 동의를 거부할 권리가 있으며, 거부 시 무료 검토 접수가 제한됩니다.</span>
               </label>
               <div class="form-actions">
-                <button type="submit" id="reviewSubmitBtn" class="btn btn-primary" style="width:100%;">이메일로 무료 검토 신청하기</button>
-                <button type="button" id="smsDirectBtn" class="btn btn-navy" style="width:100%;">문자로 바로 보내기 (010-9599-0884)</button>
+                <!-- 이메일 접수(FormSubmit)는 서비스 장애로 임시 숨김. Web3Forms 전환 시 이 버튼을 다시 노출하고 submit 핸들러를 복구한다. -->
+                <button type="submit" id="reviewSubmitBtn" class="btn btn-primary" style="width:100%; display:none;" aria-hidden="true" tabindex="-1">이메일로 무료 검토 신청하기</button>
+                <button type="button" id="smsDirectBtn" class="btn btn-primary" style="width:100%;">문자로 바로 보내기 (010-9599-0884)</button>
+                <a id="telDirectBtn" class="btn btn-outline" href="tel:01095990884" style="width:100%;">전화 바로 걸기 (010-9599-0884)</a>
               </div>
+              <p class="kakao-line">카톡 ID: <strong>bumsha</strong> (친구 추가 후 편하게 문의)</p>
               <div id="submitMsg" class="submit-msg" aria-live="polite"></div>
-              <div id="smsActionWrap" style="display:none; margin-top:10px;">
-                <a id="smsActionLink" class="btn btn-ok" href="sms:01095990884" style="width:100%;">방금 작성한 내용 문자로 추가 전송 →</a>
-              </div>
-              <p class="hint">이메일 자동 수신: bumshe@naver.com · 급한 문의는 <a href="tel:01095990884" style="color:var(--accent); font-weight:700;">010-9599-0884</a> 또는 카톡 <strong style="color:var(--ink);">bumsha</strong>.</p>
             </form>
           </div>
 
@@ -1678,59 +1691,21 @@
     }
 
     $('smsDirectBtn').addEventListener('click', function () {
-      var v = validateReview();
-      if (!v) return;
-      window.location.href = buildSmsHref(v, buildSummaryText());
+      sendReviewBySms();
     });
 
-    $('reviewForm').addEventListener('submit', async function (e) {
-      e.preventDefault();
+    // 이메일 접수(FormSubmit)는 서비스 장애로 임시 중단 — 폼 전송은 계산 결과를 첨부한 문자 앱으로 바로 연결한다.
+    function sendReviewBySms() {
       var v = validateReview();
       if (!v) return;
-      var summary = buildSummaryText();
-      var empLabel = empType === 'monthly' ? '상용직(월급)' : '일용직(일당)';
-      $('smsActionLink').href = buildSmsHref(v, summary);
+      var href = buildSmsHref(v, buildSummaryText());
+      showMsg('문자 앱이 열리면 <strong>전송</strong> 버튼을 눌러 주세요. 문자 앱이 열리지 않으면 <strong>010-9599-0884</strong>로 전화하거나 카톡 <strong>bumsha</strong>로 문의해 주세요.', false);
+      window.location.href = href;
+    }
 
-      var btn = $('reviewSubmitBtn');
-      btn.disabled = true;
-      btn.textContent = '접수 전송 중...';
-      showMsg('이메일(bumshe@naver.com)로 무료 검토 신청을 전송하고 있습니다...', false);
-
-      try {
-        var res = await fetch('https://formsubmit.co/ajax/bumshe@naver.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            _subject: '[산재 계산기 무료 검토] ' + v.name + ' / ' + empLabel,
-            _template: 'table',
-            _captcha: 'false',
-            성함: v.name,
-            연락처: v.phone,
-            사고상병메모: v.memo,
-            고용형태: empLabel,
-            계산기입력결과: summary,
-            개인정보동의: '동의함'
-          })
-        });
-        var data = await res.json().catch(function () { return {}; });
-        $('smsActionWrap').style.display = 'block';
-        if (res.ok && (data.success === 'true' || data.success === true || !data.message || String(data.message).toLowerCase().indexOf('activation') !== -1)) {
-          if (data.message && String(data.message).toLowerCase().indexOf('activation') !== -1) {
-            showMsg('초기 연동 메일이 <strong>bumshe@naver.com</strong>으로 발송되었습니다. 메일함에서 <strong>Activate Form</strong>을 1회 눌러 주시면 이후 모든 신청이 자동 수신됩니다. 급하시면 아래 <strong>문자로 추가 전송</strong>을 눌러 주세요.', false);
-          } else {
-            showMsg('무료 검토 신청이 <strong>bumshe@naver.com</strong>으로 정상 접수되었습니다. 급하시면 아래 버튼으로 문자도 함께 보내 주세요.', false);
-          }
-          e.target.reset();
-        } else {
-          showMsg('이메일 자동 전송이 지연되었습니다. 아래 <strong>문자로 추가 전송</strong> 버튼을 누르시거나 <strong>010-9599-0884</strong>로 바로 연락 주세요.', true);
-        }
-      } catch (err) {
-        $('smsActionWrap').style.display = 'block';
-        showMsg('네트워크 또는 환경 제한으로 이메일 전송을 확인하지 못했습니다. 아래 <strong>문자로 추가 전송</strong> 버튼을 누르시거나 <strong>010-9599-0884</strong>로 바로 연락 주세요.', true);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = '이메일로 무료 검토 신청하기';
-      }
+    $('reviewForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      sendReviewBySms();
     });
 
     update();

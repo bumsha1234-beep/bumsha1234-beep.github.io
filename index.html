@@ -255,6 +255,21 @@
       border-color: rgba(255, 255, 255, 0.3);
     }
     .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .btn-outline:hover { background: var(--accent-soft); }
+    .form-actions { display: flex; flex-direction: column; gap: 10px; }
+    .kakao-line {
+      margin: 12px 0 0;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+    .kakao-line strong { color: var(--ink); }
 
     /* Specialist Card in Hero */
     .namecard {
@@ -933,7 +948,7 @@
       <div class="container">
         <div class="sec-head">
           <h2>무료 1:1 상담 신청</h2>
-          <p>내용을 입력하고 보내시면 <strong>이메일(bumshe@naver.com)</strong>로 접수되며, <strong>010-9599-0884 문자</strong>로도 바로 전송할 수 있습니다.</p>
+          <p>내용을 입력하고 버튼을 누르시면 <strong>010-9599-0884 문자</strong>로 바로 전송됩니다. 전화·카톡 상담도 가능합니다.</p>
         </div>
         <div class="consult-grid">
           <div class="form-card">
@@ -961,14 +976,14 @@
                 <label for="cNote">사고 내용 (시기·부위·현재 상태)</label>
                 <textarea id="cNote" name="사고내용" placeholder="예: 지난주 현장에서 사다리 작업 중 넘어져 발목이 골절됐습니다."></textarea>
               </div>
-              <div style="display:flex; flex-direction:column; gap:10px;">
-                <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%;">이메일로 무료 상담 접수하기</button>
-                <button type="button" id="smsDirectBtn" class="btn" style="width:100%; background:var(--navy); color:var(--navy-ink); border-color:var(--navy);">문자로 바로 상담 보내기 (010-9599-0884)</button>
+              <div class="form-actions">
+                <!-- 이메일 접수(FormSubmit)는 서비스 장애로 임시 숨김. Web3Forms 전환 시 이 버튼을 다시 노출하고 submit 핸들러를 복구한다. -->
+                <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%; display:none;" aria-hidden="true" tabindex="-1">이메일로 무료 상담 접수하기</button>
+                <button type="button" id="smsDirectBtn" class="btn btn-primary" style="width:100%;">문자로 바로 상담 보내기 (010-9599-0884)</button>
+                <a id="telDirectBtn" class="btn btn-outline" href="tel:01095990884" style="width:100%;">전화 바로 걸기 (010-9599-0884)</a>
               </div>
+              <p class="kakao-line">카톡 ID: <strong>bumsha</strong> (친구 추가 후 편하게 문의)</p>
               <div id="submitMsg" class="submit-msg" aria-live="polite"></div>
-              <div id="smsActionWrap" style="display:none; margin-top:10px;">
-                <a id="smsActionLink" class="btn" href="sms:01095990884" style="width:100%; background:var(--ok); color:#ffffff;">방금 작성한 내용 문자로 추가 전송 →</a>
-              </div>
             </form>
 
             <div class="saved-list" id="savedWrap" style="display:none;">
@@ -1177,7 +1192,8 @@
       loadSaved();
     }
 
-    document.getElementById('smsDirectBtn').addEventListener('click', () => {
+    // 이메일 접수(FormSubmit)는 서비스 장애로 임시 중단 — 폼 전송은 문자 앱으로 바로 연결한다.
+    function sendConsultBySms() {
       const name = document.getElementById('cName').value.trim();
       const phone = document.getElementById('cPhone').value.trim();
       const type = document.getElementById('cType').value;
@@ -1186,61 +1202,15 @@
       if (name || phone || note) {
         saveLocalRecord(name || '문자 문의', phone || '-', type, note);
       }
+      showMsg('문자 앱이 열리면 <strong>전송</strong> 버튼을 눌러 주세요. 문자 앱이 열리지 않으면 <strong>010-9599-0884</strong>로 전화하거나 카톡 <strong>bumsha</strong>로 문의해 주세요.', false);
       window.location.href = href;
-    });
+    }
 
-    document.getElementById('consultForm').addEventListener('submit', async e => {
+    document.getElementById('smsDirectBtn').addEventListener('click', sendConsultBySms);
+
+    document.getElementById('consultForm').addEventListener('submit', e => {
       e.preventDefault();
-      const name = document.getElementById('cName').value.trim();
-      const phone = document.getElementById('cPhone').value.trim();
-      const type = document.getElementById('cType').value;
-      const note = document.getElementById('cNote').value.trim();
-      if (!name || !phone) return;
-
-      const btn = document.getElementById('submitBtn');
-      const smsWrap = document.getElementById('smsActionWrap');
-      const smsLink = document.getElementById('smsActionLink');
-      smsLink.href = buildSmsHref(name, phone, type, note);
-
-      btn.disabled = true;
-      btn.textContent = '접수 전송 중...';
-      showMsg('이메일(bumshe@naver.com)로 상담 내용을 전송하고 있습니다...', false);
-
-      try {
-        const res = await fetch('https://formsubmit.co/ajax/bumshe@naver.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            _subject: '[산재 상담 신청] ' + name + ' / ' + type,
-            _template: 'table',
-            _captcha: 'false',
-            성함: name,
-            연락처: phone,
-            사고유형: type,
-            사고내용: note || '(미입력)'
-          })
-        });
-        const data = await res.json().catch(() => ({}));
-        saveLocalRecord(name, phone, type, note);
-        smsWrap.style.display = 'block';
-        if (res.ok && (data.success === 'true' || data.success === true || !data.message || String(data.message).toLowerCase().includes('activation'))) {
-          if (data.message && String(data.message).toLowerCase().includes('activation')) {
-            showMsg('초기 연동 메일이 <strong>bumshe@naver.com</strong>으로 발송되었습니다. 메일함에서 <strong>Activate Form</strong>을 1회 눌러 주시면 이후 모든 신청이 자동 수신됩니다. 급하신 문의는 아래 <strong>문자로 추가 전송</strong>을 눌러 주세요.', false);
-          } else {
-            showMsg('상담 신청이 <strong>bumshe@naver.com</strong>으로 정상 접수되었습니다! 급하시면 아래 버튼으로 문자도 함께 보내 주세요.', false);
-          }
-          e.target.reset();
-        } else {
-          showMsg('이메일 자동 전송이 지연되었습니다. 아래 <strong>문자로 추가 전송</strong> 버튼을 누르시거나 <strong>010-9599-0884</strong>로 바로 연락 주세요.', true);
-        }
-      } catch (err) {
-        saveLocalRecord(name, phone, type, note);
-        smsWrap.style.display = 'block';
-        showMsg('네트워크 또는 환경 제한으로 이메일 전송을 확인하지 못했습니다. 아래 <strong>문자로 추가 전송</strong> 버튼을 누르시거나 <strong>010-9599-0884</strong>로 바로 연락 주세요.', true);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = '이메일로 무료 상담 접수하기';
-      }
+      sendConsultBySms();
     });
 
     loadSaved();
