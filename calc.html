@@ -231,6 +231,10 @@
     @media (min-width: 920px) {
       nav.desktop-nav { display: flex; }
     }
+    @media (min-width: 920px) and (max-width: 1020px) {
+      nav.desktop-nav { gap: 11px; }
+      nav.desktop-nav a { font-size: 13px; }
+    }
 
     /* Hero */
     .hero {
@@ -1091,6 +1095,7 @@
       </a>
       <nav class="desktop-nav" aria-label="주요 메뉴">
         <a href="/">← 홈으로 돌아가기</a>
+        <a href="/guide/">산재 가이드</a>
         <a href="#calc">평균임금·휴업급여</a>
         <a href="#disability">장해급여</a>
         <a href="#cases">해결 사례</a>
