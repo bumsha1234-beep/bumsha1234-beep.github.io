@@ -14,8 +14,14 @@
   </url>
   <url>
     <loc>https://bumsha1234-beep.github.io/guide/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bumsha1234-beep.github.io/guide/calcaneus-fracture-disability.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
